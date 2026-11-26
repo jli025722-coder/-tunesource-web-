@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel</title>
     <style>
-        *{margin:0;padding:0;box-sizing:border-box}
-        body{background:#05070f;color:#e6f1ff;padding:20px;font-family:Arial}
-        h1{text-align:center;margin-bottom:20px;color:#00e5ff}
-        a{color:#00e5ff}
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #111; color: #fff; padding: 20px; font-family: Arial; }
+        h1 { text-align: center; margin-bottom: 20px; color: #42a5f5; }
+        a { color: #42a5f5; }
     </style>
 </head>
 <body>
@@ -17,7 +17,7 @@
     <p>Music list for website</p>
     <ul style="margin:15px 0 30px 20px">
         {% for m in music %}
-        <li>{{m.title}} — {{m.artist}}</li>
+        <li>{{ m.title }} — {{ m.artist }}</li>
         {% endfor %}
     </ul>
     <a href="/">← Back to Home</a>
