@@ -7,7 +7,7 @@ app = Flask(__name__)
 
 COUNTER_ID = "114399307"
 TOKEN = os.getenv("YANDEX_METRICA_TOKEN")
-API_URL = f"https://api-metrika.yandex.net/stat/v1/data"
+API_URL = "https://api-metrika.yandex.net/stat/v1/data"
 
 music_list = [
     {"id": 1, "title": "Sunny Day", "artist": "Alice", "cover": "cover1.jpg", "preview": "/static/preview1.mp3"},
@@ -15,6 +15,7 @@ music_list = [
     {"id": 3, "title": "Ocean Wave", "artist": "Cindy", "cover": "cover3.jpg", "preview": "/static/preview3.mp3"}
 ]
 download_records = []
+
 
 @app.route('/api/track_info')
 def track_info():
@@ -27,6 +28,7 @@ def track_info():
     res = requests.get(url, headers=headers)
     return jsonify(res.json())
 
+
 @app.route('/api/download', methods=["POST"])
 def add_download():
     data = request.get_json()
@@ -37,6 +39,7 @@ def add_download():
     }
     download_records.append(record)
     return jsonify({"ok": True})
+
 
 @app.route('/api/metrica_visits')
 def get_visits():
@@ -52,17 +55,21 @@ def get_visits():
     resp = requests.get(API_URL, headers=headers, params=params)
     return jsonify(resp.json())
 
+
 @app.route('/')
 def index():
     return render_template("index.html", music=music_list)
+
 
 @app.route('/history')
 def history_page():
     return render_template("history.html", records=download_records)
 
+
 @app.route('/admin')
 def admin_page():
     return render_template("admin.html", music=music_list)
+
 
 @app.route('/robots.txt')
 def robots():
@@ -70,6 +77,7 @@ def robots():
 Allow: /
 Sitemap: https://your-render-domain/sitemap.xml
 """, 200, {"Content-Type": "text/plain"}
+
 
 @app.route('/sitemap.xml')
 def sitemap():
@@ -79,6 +87,7 @@ def sitemap():
 <url><loc>https://your-render-domain/history</loc></url>
 <url><loc>https://your-render-domain/admin</loc></url>
 </urlset>''', 200, {"Content-Type": "application/xml"}
+
 
 if __name__ == '__main__':
     app.run(debug=True)

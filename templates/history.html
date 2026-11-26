@@ -1,25 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Download History</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: #111; color: #fff; padding: 20px; font-family: Arial; }
-        h1 { text-align: center; margin-bottom: 20px; color: #42a5f5; }
-        .item { padding: 10px; background: #222; border-radius: 8px; margin: 8px 0; }
-        a { color: #42a5f5; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Orbitron", "Rajdhani", Arial, sans-serif;
+        }
+
+        body {
+            background: #05070f;
+            color: #e6f1ff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #00e5ff;
+            text-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+            letter-spacing: 4px;
+        }
+
+        .item {
+            padding: 12px;
+            background: rgba(10, 18, 40, 0.5);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 10px;
+            margin: 8px 0;
+            color: #cfe9ff;
+        }
+
+        a {
+            color: #00e5ff;
+            text-decoration: none;
+        }
     </style>
 </head>
 <body>
-<div style="max-width:700px;margin:0 auto">
+<div class="container">
     <h1>Download History</h1>
+
     {% for r in records %}
     <div class="item">{{ r.time }} | {{ r.title }} — {{ r.artist }}</div>
     {% else %}
-    <p>No download records yet</p>
+    <div class="item">No download records yet</div>
     {% endfor %}
+
     <br>
     <a href="/">← Back to Home</a>
 </div>

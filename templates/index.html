@@ -3,109 +3,560 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TuneSource — Скачивание музыки | Онлайн музыкальная библиотека</title>
-    <meta name="description" content="TuneSource — кибер музыкальный хаб, здесь можно искать и скачивать электронную музыку, слушать треки онлайн. Большая музыкальная библиотека с быстрым доступом." />
-    <meta name="keywords" content="музыка, скачивание музыки, треки, онлайн музыка, музыкальная библиотека, скачать музыку онлайн бесплатно, электронная музыка для скачивания, найти музыкальный трек онлайн, кибер музыка для прослушивания, музыкальный сайт для скачивания">
+    <title>TuneSource — Cyber Music Library</title>
+    <meta name="description" content="TuneSource — cyber music hub, preview tracks in real time and search track information." />
+
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-        body { background: #111; color: #fff; padding: 20px; }
-        .container { max-width: 1000px; margin: 0 auto; }
-        h1 { text-align: center; margin-bottom: 30px; color: #42a5f5; }
-        .tool-box { background: #222; padding: 20px; border-radius: 12px; margin: 24px 0; }
-        .tool-box h3 { color: #42a5f5; margin-bottom: 10px; }
-        input { padding: 8px; margin: 6px; border-radius: 6px; border: none; width: 220px; }
-        button { padding: 8px 14px; background: #42a5f5; border: none; border-radius: 6px; color: #fff; cursor: pointer; }
-        #trackResult { margin-top: 12px; padding: 10px; background: #333; border-radius: 8px; white-space: pre-wrap; font-size: 12px; }
-        .music-card { background: #222; padding: 16px; border-radius: 12px; margin-bottom: 16px; display: flex; gap: 16px; align-items: center; }
-        .cover { width: 80px; height: 80px; border-radius: 8px; background: #333; display: flex; align-items: center; justify-content: center; font-size: 32px; }
-        audio { margin-left: 12px; }
-        a { color: #42a5f5; }
-        .counter-box{margin:15px 0;padding:12px;border:1px solid #ccc;border-radius:8px;max-width:400px}
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Orbitron", "Rajdhani", Arial, sans-serif;
+        }
+
+        body {
+            background: #05070f;
+            color: #e6f1ff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 229, 255, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.07) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: -20%;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(0, 180, 255, 0.25), transparent 40%),
+                radial-gradient(circle at 80% 30%, rgba(180, 0, 255, 0.22), transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(0, 255, 200, 0.18), transparent 50%);
+            filter: blur(60px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 28px;
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            border-radius: 16px;
+            background: rgba(10, 18, 40, 0.55);
+            backdrop-filter: blur(14px);
+            box-shadow:
+                0 0 25px rgba(0, 229, 255, 0.25),
+                inset 0 0 20px rgba(0, 229, 255, 0.08);
+            margin-bottom: 24px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, #00e5ff, #b14bff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 229, 255, 0.45);
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(177, 75, 255, 0.18));
+            color: #e6f1ff;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: 0.25s;
+            text-decoration: none;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 22px rgba(0, 229, 255, 0.55);
+            border-color: #00e5ff;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00e5ff, #b14bff);
+            border-color: #00e5ff;
+            color: #05070f;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px 20px 30px;
+            border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            letter-spacing: 6px;
+            background: linear-gradient(90deg, #00e5ff, #b14bff, #00ffc8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 28px rgba(0, 229, 255, 0.35);
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #8fb3d8;
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .status-item {
+            padding: 8px 14px;
+            border: 1px solid rgba(0, 255, 200, 0.4);
+            border-radius: 999px;
+            font-size: 12px;
+            color: #00ffc8;
+            background: rgba(0, 255, 200, 0.08);
+        }
+
+        .tool-panel {
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 16px;
+            padding: 20px;
+            background: rgba(10, 18, 40, 0.5);
+            backdrop-filter: blur(12px);
+            box-shadow: inset 0 0 18px rgba(0, 229, 255, 0.06);
+            margin-bottom: 24px;
+        }
+
+        .tool-panel h3 {
+            font-size: 18px;
+            letter-spacing: 3px;
+            color: #00e5ff;
+            text-shadow: 0 0 14px rgba(0, 229, 255, 0.4);
+            margin-bottom: 14px;
+        }
+
+        .track-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 18px;
+        }
+
+        .track-card {
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 16px;
+            padding: 20px;
+            background: linear-gradient(160deg, rgba(20, 30, 60, 0.6), rgba(40, 15, 70, 0.5));
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .track-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00e5ff, #b14bff, transparent);
+            transition: 0.6s;
+        }
+
+        .track-card:hover::before {
+            left: 100%;
+        }
+
+        .track-card:hover {
+            transform: translateY(-6px);
+            border-color: #00e5ff;
+            box-shadow:
+                0 10px 30px rgba(0, 229, 255, 0.25),
+                0 0 22px rgba(177, 75, 255, 0.25);
+        }
+
+        .cover-box {
+            width: 100%;
+            height: 140px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #00e5ff, #b14bff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            margin-bottom: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover-box::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.06) 10px,
+                rgba(255, 255, 255, 0.06) 20px
+            );
+        }
+
+        .track-card h4 {
+            font-size: 18px;
+            margin-bottom: 6px;
+            color: #e6f1ff;
+        }
+
+        .track-card .artist {
+            color: #7dd3fc;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        audio {
+            width: 100%;
+            margin-bottom: 12px;
+            filter: hue-rotate(170deg) saturate(140%);
+        }
+
+        .search-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .search-row input {
+            flex: 1;
+            min-width: 200px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            background: rgba(4, 8, 20, 0.6);
+            color: #e6f1ff;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-row input:focus {
+            border-color: #00e5ff;
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.45);
+        }
+
+        #trackResult {
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(177, 75, 255, 0.3);
+            background: rgba(20, 30, 60, 0.4);
+            color: #cfe9ff;
+            font-size: 13px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .counter-block {
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 14px;
+            padding: 16px;
+            background: rgba(10, 18, 40, 0.45);
+        }
+
+        .counter-block h4 {
+            color: #00e5ff;
+            margin-bottom: 10px;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .counter-block p {
+            color: #e6f1ff;
+            font-size: 16px;
+        }
+
+        .footer {
+            margin-top: 28px;
+            padding: 20px;
+            border-radius: 14px;
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            background: rgba(10, 18, 40, 0.45);
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .footer .item {
+            color: #8fb3d8;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .footer .item span {
+            color: #00e5ff;
+        }
+
+        @media (max-width: 900px) {
+            .hero h1 {
+                font-size: 30px;
+                letter-spacing: 3px;
+            }
+
+            .counter-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
+<canvas class="particles" id="particles"></canvas>
+
 <div class="container">
-    <h1>TuneSource</h1>
-
-    <div class="counter-box">
-        <h3>✅ Локальный счётчик (твой браузер)</h3>
-        <p>Количество посещений: <span id="localCount">0</span></p>
-    </div>
-
-    <div class="counter-box">
-        <h3>📊 Yandex Metrica (реальные посещения за 30 дней)</h3>
-        <p>Количество визитов: <span id="metricaCount">загрузка...</span></p>
-    </div>
-
-    <div class="tool-box">
-        <h3>🎵 Real-time Music Preview</h3>
-        {% for m in music %}
-        <div class="music-card">
-            <div class="cover">♪</div>
-            <div>
-                <h4>{{ m.title }}</h4>
-                <p>{{ m.artist }}</p>
-            </div>
-            <audio controls src="{{ m.preview }}">
-                <button onclick="downloadTrack('{{ m.title }}', '{{ m.artist }}')">Download</button>
+    <nav class="navbar">
+        <div class="logo">◆ TUNESOURCE</div>
+        <div class="nav-links">
+            <a href="/" class="btn btn-primary">Home</a>
+            <a href="/history" class="btn">History</a>
+            <a href="/admin" class="btn">Admin</a>
         </div>
-        {% endfor %}
+    </nav>
+
+    <div class="hero">
+        <h1>CYBER MUSIC HUB</h1>
+        <p>Real-time Music Preview & Track Information Lookup</p>
+        <div class="status-bar">
+            <div class="status-item">● SYSTEM ONLINE</div>
+            <div class="status-item">● 3 TRACKS</div>
+            <div class="status-item">● READY</div>
+        </div>
     </div>
 
-    <div class="tool-box">
-        <h3>🔍 Track Information Lookup</h3>
-        <input id="trackName" placeholder="Track Name">
-        <input id="artistName" placeholder="Artist">
-        <button onclick="getTrackInfo()">Search</button>
-        <div id="trackResult"></div>
+    <!-- 功能1：实时音乐播放 -->
+    <div class="tool-panel">
+        <h3>▶ REAL-TIME MUSIC PREVIEW</h3>
+        <div class="track-grid">
+            {% for m in music %}
+            <div class="track-card">
+                <div class="cover-box">♪</div>
+                <h4>{{ m.title }}</h4>
+                <div class="artist">{{ m.artist }}</div>
+                <audio controls src="{{ m.preview }}"></audio>
+                <button class="btn btn-primary" onclick="downloadTrack('{{ m.title }}', '{{ m.artist }}')">
+                    Download
+                </button>
+            </div>
+            {% endfor %}
+        </div>
     </div>
 
-    <div style="margin-top: 30px">
-        <a href="/history">Download History</a> |
-        <a href="/admin">Admin Panel</a>
+    <!-- 功能2：曲目信息查询 -->
+    <div class="tool-panel">
+        <h3>🔍 TRACK INFORMATION LOOKUP</h3>
+        <div class="search-row">
+            <input id="trackName" placeholder="Track Name" />
+            <input id="artistName" placeholder="Artist" />
+            <button class="btn btn-primary" onclick="getTrackInfo()">Search</button>
+        </div>
+        <div id="trackResult">No information yet</div>
+    </div>
+
+    <!-- 访问统计 -->
+    <div class="counter-grid">
+        <div class="counter-block">
+            <h4>SELF-WRITTEN JS COUNTER</h4>
+            <p>Visits: <span id="jsVisitCounter">0</span></p>
+        </div>
+        <div class="counter-block">
+            <h4>YANDEX METRICA API</h4>
+            <p id="metricaResult">Loading...</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="item">STATUS: <span>Connected</span></div>
+        <div class="item">TRACKS: <span>3</span></div>
+        <div class="item">SYSTEM: <span>v2.0 Cyber</span></div>
     </div>
 </div>
 
 <script>
-    let local = Number(localStorage.getItem("localVisit")) || 0;
-    local += 1;
-    localStorage.setItem("localVisit", local);
-    document.getElementById("localCount").textContent = local;
+    // 粒子背景
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let w, h, particles;
 
-    fetch("/api/metrica_visits")
-    .then(res=>res.json())
-    .then(data=>{
-        const val = data.data?.[0]?.metrics?.[0] ?? "Нет данных";
-        document.getElementById("metricaCount").textContent = val;
-    })
-    .catch(()=>{
-        document.getElementById("metricaCount").textContent = "Ошибка API";
-    })
+    function resize() {
+        w = canvas.width = innerWidth;
+        h = canvas.height = innerHeight;
+    }
 
+    resize();
+    addEventListener("resize", resize);
+
+    particles = Array.from({ length: 60 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        r: Math.random() * 1.8 + 0.4
+    }));
+
+    function animate() {
+        ctx.clearRect(0, 0, w, h);
+
+        particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < 0 || p.x > w) p.vx *= -1;
+            if (p.y < 0 || p.y > h) p.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(0, 229, 255, 0.7)";
+            ctx.fill();
+        });
+
+        for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+                const d = Math.hypot(dx, dy);
+
+                if (d < 120) {
+                    ctx.beginPath();
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(particles[j].x, particles[j].y);
+                    ctx.strokeStyle = `rgba(0, 229, 255, ${0.18 * (1 - d / 120)})`;
+                    ctx.lineWidth = 0.6;
+                    ctx.stroke();
+                }
+            }
+        }
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    // 功能2：查询歌曲信息
     function getTrackInfo() {
         let t = document.getElementById('trackName').value;
         let a = document.getElementById('artistName').value;
+
         fetch(`/api/track_info?title=${encodeURIComponent(t)}&artist=${encodeURIComponent(a)}`)
             .then(r => r.json())
             .then(data => {
                 let rec = data.recordings?.[0];
+
                 if (!rec) {
                     document.getElementById('trackResult').textContent = "No information found";
                     return;
                 }
-                let out = `Title: ${rec.title}\nArtist: ${rec['artist-credit']?.[0]?.name || '-'}\nRelease Date: ${rec['first-release-date'] || '-'}`;
+
+                let out =
+                    `Title: ${rec.title}\n` +
+                    `Artist: ${rec['artist-credit']?.[0]?.name || '-'}\n` +
+                    `Release Date: ${rec['first-release-date'] || '-'}`;
+
                 document.getElementById('trackResult').textContent = out;
             });
     }
 
+    // 下载记录
     function downloadTrack(title, artist) {
         fetch("/api/download", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ title, artist })
         });
+
         alert("Added to download history");
     }
+
+    // 本地计数器
+    function initVisitCounter() {
+        let visitCount = localStorage.getItem("visitCount");
+
+        if (visitCount === null) {
+            visitCount = 1;
+        } else {
+            visitCount = parseInt(visitCount) + 1;
+        }
+
+        localStorage.setItem("visitCount", visitCount);
+        document.getElementById("jsVisitCounter").innerText = visitCount;
+    }
+
+    initVisitCounter();
+
+    // Yandex Metrica 访问量
+    fetch("/api/metrica_visits")
+        .then(res => res.json())
+        .then(data => {
+            if (data.data && data.data[0] && data.data[0].metrics[0] !== undefined) {
+                document.getElementById("metricaResult").innerText =
+                    `Total Visits: ${data.data[0].metrics[0]}`;
+            } else {
+                document.getElementById("metricaResult").innerText = "No data available";
+            }
+        })
+        .catch(() => {
+            document.getElementById("metricaResult").innerText = "Failed to load data";
+        });
 </script>
 </body>
 </html>

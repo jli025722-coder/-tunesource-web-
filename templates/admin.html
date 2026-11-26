@@ -1,25 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin Panel</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: #111; color: #fff; padding: 20px; font-family: Arial; }
-        h1 { text-align: center; margin-bottom: 20px; color: #42a5f5; }
-        a { color: #42a5f5; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Orbitron", "Rajdhani", Arial, sans-serif;
+        }
+
+        body {
+            background: #05070f;
+            color: #e6f1ff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #00e5ff;
+            text-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+            letter-spacing: 4px;
+        }
+
+        ul {
+            margin: 15px 0 30px 20px;
+        }
+
+        li {
+            color: #cfe9ff;
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: #00e5ff;
+            text-decoration: none;
+        }
     </style>
 </head>
 <body>
-<div style="max-width:700px;margin:0 auto">
+<div class="container">
     <h1>Admin Panel</h1>
     <p>Music list for website</p>
-    <ul style="margin:15px 0 30px 20px">
+
+    <ul>
         {% for m in music %}
         <li>{{ m.title }} — {{ m.artist }}</li>
         {% endfor %}
     </ul>
+
     <a href="/">← Back to Home</a>
 </div>
 </body>
