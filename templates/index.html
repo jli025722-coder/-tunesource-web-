@@ -6,61 +6,718 @@
     <title>TuneSource — Music Download | Online Music Library</title>
     <meta name="description" content="TuneSource — cyber music hub, search and download electronic music, listen to tracks online. Large music library with fast access." />
     <meta name="keywords" content="music, download music, tracks, online music, music library, free online music download, electronic music download, find music track online, cyber music listening, music download website">
+
+    <!-- Yandex Metrica Counter -->
+    <script>
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+        (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+        ym(114399307, "init", {
+            clickmap:true,
+            trackLinks:true,
+            accurateTrackBounce:true
+        });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/114399307" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
     <style>
-        *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-        body{background:#111;color:#fff;padding:20px}
-        .container{max-width:1000px;margin:0 auto}
-        h1{text-align:center;margin-bottom:30px;color:#42a5f5}
-        .music-card{background:#222;padding:16px;border-radius:12px;margin-bottom:16px;display:flex;gap:16px;align-items:center}
-        .cover{width:80px;height:80px;border-radius:8px;object-fit:cover}
-        .tool-box{background:#222;padding:20px;border-radius:12px;margin:24px 0}
-        input{padding:8px;margin:6px;border-radius:6px;border:none;width:220px}
-        button{padding:8px 14px;background:#42a5f5;border:none;border-radius:6px;color:#fff;cursor:pointer}
-        #trackResult{margin-top:12px;padding:10px;background:#333;border-radius:8px;white-space:pre-wrap;font-size:12px}
-        #visitsResult{margin-top:12px;padding:10px;background:#333;border-radius:8px}
-        audio{margin-left:12px}
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Orbitron", "Rajdhani", Arial, sans-serif; }
+
+        body {
+          background: #05070f;
+          color: #e6f1ff;
+          min-height: 100vh;
+          overflow-x: hidden;
+          position: relative;
+        }
+
+        body::before {
+          content: "";
+          position: fixed;
+          inset: 0;
+          background-image:
+            linear-gradient(rgba(0, 229, 255, 0.08) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 229, 255, 0.08) 1px, transparent 1px);
+          background-size: 40px 40px;
+          pointer-events: none;
+          z-index: 0;
+        }
+
+        body::after {
+          content: "";
+          position: fixed;
+          inset: -20%;
+          background:
+            radial-gradient(circle at 20% 20%, rgba(0, 180, 255, 0.25), transparent 40%),
+            radial-gradient(circle at 80% 30%, rgba(180, 0, 255, 0.22), transparent 45%),
+            radial-gradient(circle at 50% 90%, rgba(0, 255, 200, 0.18), transparent 50%);
+          filter: blur(60px);
+          pointer-events: none;
+          z-index: 0;
+        }
+
+        .particles {
+          position: fixed;
+          inset: 0;
+          pointer-events: none;
+          z-index: 1;
+        }
+
+        .container {
+          position: relative;
+          z-index: 2;
+          max-width: 1400px;
+          margin: 0 auto;
+          padding: 24px;
+        }
+
+        .navbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 18px 28px;
+          border: 1px solid rgba(0, 229, 255, 0.35);
+          border-radius: 16px;
+          background: rgba(10, 18, 40, 0.55);
+          backdrop-filter: blur(14px);
+          box-shadow:
+            0 0 25px rgba(0, 229, 255, 0.25),
+            inset 0 0 20px rgba(0, 229, 255, 0.08);
+          margin-bottom: 24px;
+        }
+
+        .logo {
+          font-size: 24px;
+          font-weight: 700;
+          letter-spacing: 3px;
+          background: linear-gradient(90deg, #00e5ff, #b14bff);
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+        }
+
+        .nav-links {
+          display: flex;
+          gap: 14px;
+          flex-wrap: wrap;
+        }
+
+        .btn {
+          padding: 10px 18px;
+          border-radius: 10px;
+          border: 1px solid rgba(0, 229, 255, 0.45);
+          background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(177, 75, 255, 0.18));
+          color: #e6f1ff;
+          cursor: pointer;
+          font-weight: 600;
+          letter-spacing: 1px;
+          transition: 0.25s;
+          text-decoration: none;
+          font-size: 14px;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .btn:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 0 22px rgba(0, 229, 255, 0.55);
+          border-color: #00e5ff;
+        }
+
+        .btn-primary {
+          background: linear-gradient(135deg, #00e5ff, #b14bff);
+          border-color: #00e5ff;
+          color: #05070f;
+        }
+
+        .btn-danger {
+          border-color: rgba(255, 80, 120, 0.5);
+          background: linear-gradient(135deg, rgba(255, 80, 120, 0.2), rgba(255, 120, 60, 0.15));
+        }
+
+        .btn-danger:hover {
+          box-shadow: 0 0 22px rgba(255, 80, 120, 0.55);
+        }
+
+        .btn-ghost {
+          background: rgba(255, 255, 255, 0.04);
+        }
+
+        .hero {
+          text-align: center;
+          padding: 40px 20px 30px;
+          border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+          margin-bottom: 24px;
+        }
+
+        .hero h1 {
+          font-size: 42px;
+          letter-spacing: 6px;
+          background: linear-gradient(90deg, #00e5ff, #b14bff, #00ffc8);
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+          margin-bottom: 12px;
+        }
+
+        .hero p {
+          color: #8fb3d8;
+          letter-spacing: 2px;
+          font-size: 14px;
+        }
+
+        .status-bar {
+          display: flex;
+          justify-content: center;
+          gap: 22px;
+          margin-top: 18px;
+          flex-wrap: wrap;
+        }
+
+        .status-item {
+          padding: 8px 14px;
+          border: 1px solid rgba(0, 255, 200, 0.4);
+          border-radius: 999px;
+          font-size: 12px;
+          color: #00ffc8;
+          background: rgba(0, 255, 200, 0.08);
+        }
+
+        .control-panel {
+          display: grid;
+          grid-template-columns: 1.4fr 1fr 1fr 1fr;
+          gap: 14px;
+          margin-bottom: 24px;
+        }
+
+        .panel-card {
+          border: 1px solid rgba(0, 229, 255, 0.3);
+          border-radius: 14px;
+          padding: 16px;
+          background: rgba(10, 18, 40, 0.5);
+          backdrop-filter: blur(12px);
+        }
+
+        .panel-card label {
+          display: block;
+          font-size: 12px;
+          color: #7dd3fc;
+          margin-bottom: 8px;
+          letter-spacing: 2px;
+        }
+
+        input, select {
+          width: 100%;
+          padding: 11px 14px;
+          border-radius: 10px;
+          border: 1px solid rgba(0, 229, 255, 0.4);
+          background: rgba(4, 8, 20, 0.6);
+          color: #e6f1ff;
+          outline: none;
+          font-size: 14px;
+        }
+
+        input:focus, select:focus {
+          border-color: #00e5ff;
+          box-shadow: 0 0 14px rgba(0, 229, 255, 0.45);
+        }
+
+        .action-bar {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          margin-bottom: 24px;
+          padding: 18px;
+          border: 1px solid rgba(177, 75, 255, 0.35);
+          border-radius: 14px;
+          background: rgba(30, 10, 60, 0.25);
+        }
+
+        .section-title {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 16px;
+        }
+
+        .section-title h2 {
+          font-size: 20px;
+          letter-spacing: 3px;
+          color: #00e5ff;
+        }
+
+        .count-badge {
+          padding: 6px 12px;
+          border-radius: 999px;
+          border: 1px solid #b14bff;
+          font-size: 12px;
+          color: #d8b4ff;
+          background: rgba(177, 75, 255, 0.12);
+        }
+
+        .music-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+          gap: 20px;
+        }
+
+        .music-card {
+          border: 1px solid rgba(0, 229, 255, 0.3);
+          border-radius: 16px;
+          padding: 20px;
+          background: linear-gradient(160deg, rgba(20, 30, 60, 0.6), rgba(40, 15, 70, 0.5));
+          backdrop-filter: blur(10px);
+          transition: 0.3s;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .music-card::before {
+          content: "";
+          position: absolute;
+          top: 0; left: -100%;
+          width: 100%; height: 2px;
+          background: linear-gradient(90deg, transparent, #00e5ff, #b14bff, transparent);
+          transition: 0.6s;
+        }
+
+        .music-card:hover::before { left: 100%; }
+        .music-card:hover {
+          transform: translateY(-6px);
+          border-color: #00e5ff;
+          box-shadow: 0 10px 30px rgba(0, 229, 255, 0.25), 0 0 22px rgba(177, 75, 255, 0.25);
+        }
+
+        .cover-box {
+          width: 100%;
+          height: 140px;
+          border-radius: 12px;
+          background: linear-gradient(135deg, #00e5ff, #b14bff);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 48px;
+          margin-bottom: 14px;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .cover-box::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(255,255,255,0.06)10px,rgba(255,255,255,0.06)20px);
+        }
+
+        .music-card h3 {
+          font-size: 18px;
+          margin-bottom: 6px;
+          color: #e6f1ff;
+        }
+
+        .music-card .artist {
+          color: #7dd3fc;
+          font-size: 13px;
+          margin-bottom: 10px;
+        }
+
+        .tag-row {
+          display: flex;
+          gap: 8px;
+          margin-bottom: 14px;
+          flex-wrap: wrap;
+        }
+
+        .tag {
+          padding: 4px 10px;
+          border-radius: 999px;
+          font-size: 11px;
+          border: 1px solid rgba(0, 255, 200, 0.4);
+          color: #00ffc8;
+          background: rgba(0, 255, 200, 0.1);
+        }
+
+        .card-buttons {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+
+        .progress {
+          height: 6px;
+          background: rgba(255,255,255,0.08);
+          border-radius: 999px;
+          overflow: hidden;
+          margin-top: 12px;
+        }
+
+        .progress-bar {
+          height: 100%;
+          width: 0;
+          background: linear-gradient(90deg, #00e5ff, #00ffc8);
+          transition: width 0.3s;
+        }
+
+        .footer-panel {
+          margin-top: 28px;
+          padding: 20px;
+          border-radius: 14px;
+          border: 1px solid rgba(0, 229, 255, 0.25);
+          background: rgba(10, 18, 40, 0.45);
+          display: flex;
+          justify-content: space-between;
+          gap: 16px;
+          flex-wrap: wrap;
+        }
+
+        .footer-panel .item {
+          color: #8fb3d8;
+          font-size: 13px;
+          letter-spacing: 1px;
+        }
+
+        .footer-panel .item span { color: #00e5ff; }
+
+        .counter-card{
+          margin-top:16px;
+          padding:16px;
+          border:1px solid rgba(177, 75, 255, 0.3);
+          border-radius:14px;
+          background:rgba(10, 18, 40, 0.45);
+          display:grid;
+          grid-template-columns: 1fr 1fr;
+          gap:16px;
+        }
+        .counter-block{
+          border:1px solid rgba(0, 229, 255, 0.3);
+          border-radius:12px;
+          padding:14px;
+          background:rgba(20,30,60,0.4);
+        }
+        .counter-block h4{
+          color:#00e5ff;
+          margin-bottom:8px;
+          font-size:14px;
+          letter-spacing:1px;
+        }
+        .counter-block p{
+          color:#e6f1ff;
+          font-size:16px;
+        }
+
+        .tool-box{
+          border:1px solid rgba(0,229,255,0.3);
+          border-radius:14px;
+          padding:16px;
+          background:rgba(10,18,40,0.45);
+          margin-bottom:24px;
+        }
+        .tool-box h3{
+          color:#00e5ff;
+          margin-bottom:10px;
+        }
+        #trackResult{
+          margin-top:12px;padding:10px;background:#05070f;border-radius:8px;white-space:pre-wrap;font-size:12px;color:#e6f1ff;
+        }
+        #visitsResult{
+          margin-top:12px;padding:10px;background:#05070f;border-radius:8px;
+        }
+
+        @media (max-width: 900px) {
+          .control-panel { grid-template-columns: 1fr 1fr; }
+          .hero h1 { font-size: 30px; letter-spacing: 3px; }
+          .counter-card{grid-template-columns:1fr;}
+        }
     </style>
 </head>
 <body>
+<canvas class="particles" id="particles"></canvas>
 <div class="container">
-    <h1>TuneSource</h1>
+    <nav class="navbar">
+        <div class="logo">◆ TUNESOURCE</div>
+        <div class="nav-links">
+            <a href="/" class="btn btn-primary">Home</a>
+            <a href="/history" class="btn">History</a>
+            <a href="/admin" class="btn">Admin</a>
+            <button class="btn btn-ghost" onclick="toggleTheme()">Theme</button>
+            <button class="btn btn-ghost" onclick="toggleSound()">Sound: OFF</button>
+        </div>
+    </nav>
 
+    <div class="hero">
+        <h1>CYBER MUSIC HUB</h1>
+        <p>Next-Gen Music Library & Download System</p>
+        <div class="status-bar">
+            <div class="status-item">● SYSTEM ONLINE</div>
+            <div class="status-item">● LOCKED</div>
+            <div class="status-item">● 3 TRACKS</div>
+            <div class="status-item">● READY</div>
+        </div>
+    </div>
+
+    <!-- 工具1：曲目信息查询 -->
     <div class="tool-box">
         <h3>Track Information Lookup</h3>
         <input id="trackName" placeholder="Track Name">
         <input id="artistName" placeholder="Artist">
-        <button onclick="getTrackInfo()">Search</button>
+        <button class="btn" onclick="getTrackInfo()">Search</button>
         <div id="trackResult"></div>
     </div>
 
+    <!-- 工具2：Yandex Metrica API读取访问量 -->
     <div class="tool-box">
-        <h3>Website Visits (Yandex Metrica)</h3>
-        <button onclick="loadVisits()">Load Visit Count</button>
+        <h3>Website Visits (Yandex Metrica API)</h3>
+        <button class="btn" onclick="loadVisits()">Load Visit Count</button>
         <div id="visitsResult">Loading...</div>
     </div>
 
-    <div>
-        <h3>Music Library</h3>
+    <div class="control-panel">
+        <div class="panel-card">
+            <label>SEARCH</label>
+            <input id="search-input" placeholder="Search title / artist / genre..." />
+        </div>
+        <div class="panel-card">
+            <label>FILTER GENRE</label>
+            <select id="genre-filter">
+                <option value="">All Genres</option>
+                <option value="Electronic">Electronic</option>
+                <option value="Synthwave">Synthwave</option>
+                <option value="Ambient">Ambient</option>
+                <option value="Pop">Pop</option>
+            </select>
+        </div>
+        <div class="panel-card">
+            <label>SORT BY</label>
+            <select id="sort-select">
+                <option value="default">Default</option>
+                <option value="title">Title A-Z</option>
+                <option value="artist">Artist A-Z</option>
+                <option value="id">ID Ascending</option>
+            </select>
+        </div>
+        <div class="panel-card">
+            <label>VIEW MODE</label>
+            <select id="view-mode">
+                <option value="grid">Grid</option>
+                <option value="list">List</option>
+                <option value="compact">Compact</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="action-bar">
+        <button class="btn btn-primary" onclick="refreshList()">⟳ Refresh List</button>
+        <button class="btn" onclick="playAll()">▶ Play All</button>
+        <button class="btn" onclick="shuffleList()">⇄ Shuffle</button>
+        <button class="btn" onclick="showFavorites()">☆ Favorites</button>
+        <button class="btn" onclick="exportData()">⤓ Export Data</button>
+        <button class="btn" onclick="openSettings()">⚙ Settings</button>
+        <button class="btn btn-danger" onclick="clearHistory()">✕ Clear History</button>
+    </div>
+
+    <div class="section-title">
+        <h2>▶ TRACK LIST</h2>
+        <div class="count-badge" id="count-badge">0 Tracks</div>
+    </div>
+
+    <div class="music-grid" id="music-container">
         {% for m in music %}
-        <div class="music-card">
-            <img class="cover" src="/static/{{m.cover}}">
-            <div>
-                <h4>{{m.title}}</h4>
-                <p>{{m.artist}}</p>
+        <div class="music-card"
+             data-title="{{m.title}}"
+             data-artist="{{m.artist}}"
+             data-id="{{m.id}}">
+            <div class="cover-box">♪</div>
+            <h3>{{m.title}}</h3>
+            <div class="artist">{{m.artist}}</div>
+            <div class="tag-row">
+                <span class="tag">ID: {{m.id}}</span>
+                <span class="tag">Electronic</span>
+                <span class="tag">Hi-Fi</span>
             </div>
-            <audio controls src="{{m.preview}}">
-                <button onclick="download('{{m.title}}','{{m.artist}}')">Download</button>
+            <div class="card-buttons">
+                <button class="btn btn-primary" onclick="downloadTrack('{{m.title}}','{{m.artist}}')">⤓ Download</button>
+                <button class="btn" onclick="previewTrack('{{m.preview}}')">▶ Preview</button>
+                <button class="btn btn-ghost" onclick="addToFav('{{m.title}}')">☆ Favorite</button>
+                <button class="btn btn-ghost" onclick="showDetail('{{m.title}}')">ⓘ Detail</button>
+            </div>
+            <div class="progress"><div class="progress-bar" id="bar-{{m.id}}"></div></div>
         </div>
         {% endfor %}
     </div>
 
-    <div style="margin-top:30px">
-        <a href="/history" style="color:#42a5f5">Download History</a> |
-        <a href="/admin" style="color:#42a5f5">Admin Panel</a>
+    <div class="footer-panel">
+        <div class="item">STATUS: <span id="status-text">Connected</span></div>
+        <div class="item">TRACKS: <span id="tracks-text">3</span></div>
+        <div class="item">DOWNLOADS: <span id="downloads-text">0</span></div>
+        <div class="item">SYSTEM: <span>v2.0 Cyber</span></div>
     </div>
+
+    <div class="counter-card">
+        <div class="counter-block">
+            <h4>Self-written JS Counter</h4>
+            <p>Visits: <span id="jsVisitCounter">0</span></p>
+        </div>
+        <div class="counter-block">
+            <h4>Yandex Metrica Counter</h4>
+            <p>Data loaded from API</p>
+        </div>
+    </div>
+
 </div>
 
 <script>
+    const input = document.getElementById("search-input");
+    const container = document.getElementById("music-container");
+    const badge = document.getElementById("count-badge");
+    const statusText = document.getElementById("status-text");
+    const tracksText = document.getElementById("tracks-text");
+    const downloadsText = document.getElementById("downloads-text");
+
+    let timer;
+    let downloadCount = 0;
+
+    input.oninput = () => {
+      clearTimeout(timer);
+      statusText.innerText = "Searching...";
+      timer = setTimeout(() => {
+        filterMusic(input.value);
+      }, 500);
+    };
+
+    function filterMusic(kw) {
+      const cards = [...container.querySelectorAll(".music-card")];
+      let count = 0;
+      cards.forEach(card => {
+        const title = card.dataset.title.toLowerCase();
+        const artist = card.dataset.artist.toLowerCase();
+        if (title.includes(kw.toLowerCase()) || artist.includes(kw.toLowerCase())) {
+          card.style.display = "block";
+          count++;
+        } else {
+          card.style.display = "none";
+        }
+      });
+      badge.innerText = count + " Tracks";
+      statusText.innerText = "Connected";
+    }
+
+    async function downloadTrack(title,artist) {
+      statusText.innerText = "Downloading " + title + "...";
+      await fetch("/api/download", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, artist })
+      });
+      downloadCount++;
+      downloadsText.innerText = downloadCount;
+      statusText.innerText = title + " downloaded";
+      showToast("✓ " + title + " added to history");
+    }
+
+    function previewTrack(audioUrl) {
+      new Audio(audioUrl).play();
+      showToast("▶ Previewing track");
+    }
+
+    function addToFav(title) {
+      showToast("☆ " + title + " added to favorites");
+    }
+
+    function showDetail(title) {
+      showToast("ⓘ Track: " + title);
+    }
+
+    function refreshList() {
+      statusText.innerText = "Refreshing...";
+      input.value = "";
+      filterMusic("");
+      setTimeout(() => statusText.innerText = "Connected", 700);
+    }
+
+    function playAll() { showToast("▶ Play All activated"); }
+    function shuffleList() { showToast("⇄ Shuffle mode"); }
+    function showFavorites() { showToast("☆ Favorites opened"); }
+    function exportData() { showToast("⤓ Data exported"); }
+    function openSettings() { showToast("⚙ Settings panel"); }
+    function clearHistory() {
+      if (confirm("Clear download history?")) {
+        downloadCount = 0;
+        downloadsText.innerText = 0;
+        showToast("✕ History cleared");
+      }
+    }
+
+    function toggleTheme() { showToast("Theme toggled"); }
+    function toggleSound() { showToast("Sound toggled"); }
+
+    function showToast(msg) {
+      const t = document.createElement("div");
+      t.innerText = msg;
+      t.style.cssText = `
+        position:fixed;bottom:30px;right:30px;padding:12px 18px;
+        border:1px solid #00e5ff;border-radius:10px;
+        background:rgba(10,18,40,0.9);color:#e6f1ff;
+        box-shadow:0 0 20px rgba(0,229,255,0.4);z-index:9999;
+        letter-spacing:1px;font-size:13px;
+      `;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 1800);
+    }
+
+    // 粒子背景
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let w, h, particles;
+
+    function resize() {
+      w = canvas.width = innerWidth;
+      h = canvas.height = innerHeight;
+    }
+    resize();
+    addEventListener("resize", resize);
+
+    particles = Array.from({ length: 60 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 1.8 + 0.4
+    }));
+
+    function animate() {
+      ctx.clearRect(0, 0, w, h);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(0, 229, 255, 0.7)";
+        ctx.fill();
+      });
+
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const d = Math.hypot(dx, dy);
+          if (d < 120) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(0, 229, 255, ${0.18 * (1 - d / 120)})`;
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // 曲目信息查询
     function getTrackInfo(){
         let t = document.getElementById('trackName').value
         let a = document.getElementById('artistName').value
@@ -76,6 +733,7 @@
         })
     }
 
+    // Yandex Metrica API
     function loadVisits(){
         fetch("/api/metrica_visits")
         .then(res=>res.json())
@@ -91,14 +749,18 @@
         })
     }
 
-    function download(title,artist){
-        fetch("/api/download",{
-            method:"POST",
-            headers:{"Content-Type":"application/json"},
-            body:JSON.stringify({title,artist})
-        })
-        alert("Added to download history")
+    // 本地JS计数器
+    function initVisitCounter(){
+        let visitCount = localStorage.getItem("visitCount");
+        if(visitCount === null){
+            visitCount = 1;
+        }else{
+            visitCount = parseInt(visitCount) + 1;
+        }
+        localStorage.setItem("visitCount", visitCount);
+        document.getElementById("jsVisitCounter").innerText = visitCount;
     }
+    initVisitCounter();
 </script>
 </body>
 </html>
