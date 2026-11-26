@@ -1,8 +1,12 @@
-from flask import Flask, jsonify, request, render_template
+import os
 import datetime
 import requests
+from flask import Flask, jsonify, request, render_template
 
 app = Flask(__name__)
+
+YANDEX_TOKEN = os.getenv("YANDEX_METRICA_TOKEN")
+COUNTER_ID = "114399307"
 
 music_list = [
     {"id":1, "title":"Sunny Day", "artist":"Alice", "cover":"cover1.jpg", "url":"#", "preview":"/static/preview1.mp3"},
@@ -11,17 +15,20 @@ music_list = [
 ]
 download_records = []
 
-@app.route('/')
-def index():
-    return render_template("index.html", music=music_list)
-
-@app.route('/history')
-def history_page():
-    return render_template("history.html", records=download_records)
-
-@app.route('/admin')
-def admin_page():
-    return render_template("admin.html", music=music_list)
+@app.route("/api/metrica_visits")
+def metrica_visits():
+    if not YANDEX_TOKEN:
+        return jsonify({"error": "Token not set"}), 500
+    url = "https://api-metrika.yandex.net/stat/v1/data"
+    params = {
+        "ids": COUNTER_ID,
+        "metrics": "ym:s:visits",
+        "date1": "2026-01-01",
+        "date2": "today"
+    }
+    headers = {"Authorization": f"OAuth {YANDEX_TOKEN}"}
+    resp = requests.get(url, params=params, headers=headers)
+    return jsonify(resp.json())
 
 @app.route('/api/track_info')
 def track_info():
@@ -44,6 +51,18 @@ def add_download():
     }
     download_records.append(record)
     return jsonify({"ok":True})
+
+@app.route('/')
+def index():
+    return render_template("index.html", music=music_list)
+
+@app.route('/history')
+def history_page():
+    return render_template("history.html", records=download_records)
+
+@app.route('/admin')
+def admin_page():
+    return render_template("admin.html", music=music_list)
 
 @app.route('/robots.txt')
 def robots():

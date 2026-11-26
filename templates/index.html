@@ -17,6 +17,7 @@
         input{padding:8px;margin:6px;border-radius:6px;border:none;width:220px}
         button{padding:8px 14px;background:#42a5f5;border:none;border-radius:6px;color:#fff;cursor:pointer}
         #trackResult{margin-top:12px;padding:10px;background:#333;border-radius:8px;white-space:pre-wrap;font-size:12px}
+        #visitsResult{margin-top:12px;padding:10px;background:#333;border-radius:8px}
         audio{margin-left:12px}
     </style>
 </head>
@@ -24,7 +25,6 @@
 <div class="container">
     <h1>TuneSource</h1>
 
-    <!-- ===== 新增两个工具，嵌入在当前主页里 ===== -->
     <div class="tool-box">
         <h3>Track Information Lookup</h3>
         <input id="trackName" placeholder="Track Name">
@@ -33,7 +33,12 @@
         <div id="trackResult"></div>
     </div>
 
-    <!-- 你原本的音乐列表区域，保留原样，只是自带试听播放器 -->
+    <div class="tool-box">
+        <h3>Website Visits (Yandex Metrica)</h3>
+        <button onclick="loadVisits()">Load Visit Count</button>
+        <div id="visitsResult">Loading...</div>
+    </div>
+
     <div>
         <h3>Music Library</h3>
         {% for m in music %}
@@ -56,7 +61,6 @@
 </div>
 
 <script>
-    // 工具1：查询曲目信息
     function getTrackInfo(){
         let t = document.getElementById('trackName').value
         let a = document.getElementById('artistName').value
@@ -72,7 +76,21 @@
         })
     }
 
-    // 下载记录
+    function loadVisits(){
+        fetch("/api/metrica_visits")
+        .then(res=>res.json())
+        .then(data=>{
+            if(data.data && data.data[0] && data.data[0].metrics[0] !== undefined){
+                document.getElementById("visitsResult").innerText = `Total Visits: ${data.data[0].metrics[0]}`
+            }else{
+                document.getElementById("visitsResult").innerText = "No data available"
+            }
+        })
+        .catch(err=>{
+            document.getElementById("visitsResult").innerText = "Failed to load data"
+        })
+    }
+
     function download(title,artist){
         fetch("/api/download",{
             method:"POST",
