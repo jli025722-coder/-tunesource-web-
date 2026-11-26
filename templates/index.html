@@ -1,4 +1,3 @@
-<!-- templates/index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,6 +24,7 @@
 <div class="container">
     <h1>TuneSource</h1>
 
+    <!-- ===== 新增两个工具，嵌入在当前主页里 ===== -->
     <div class="tool-box">
         <h3>Track Information Lookup</h3>
         <input id="trackName" placeholder="Track Name">
@@ -33,6 +33,7 @@
         <div id="trackResult"></div>
     </div>
 
+    <!-- 你原本的音乐列表区域，保留原样，只是自带试听播放器 -->
     <div>
         <h3>Music Library</h3>
         {% for m in music %}
@@ -55,6 +56,7 @@
 </div>
 
 <script>
+    // 工具1：查询曲目信息
     function getTrackInfo(){
         let t = document.getElementById('trackName').value
         let a = document.getElementById('artistName').value
@@ -70,6 +72,7 @@
         })
     }
 
+    // 下载记录
     function download(title,artist){
         fetch("/api/download",{
             method:"POST",
