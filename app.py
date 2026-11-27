@@ -75,7 +75,8 @@ def admin_page():
 def robots():
     return """User-agent: *
 Allow: /
-Sitemap: https://your-render-domain/sitemap.xml
+Disallow: /admin
+Sitemap: https://tunesource-web.onrender.com/sitemap.xml
 """, 200, {"Content-Type": "text/plain"}
 
 
@@ -83,9 +84,9 @@ Sitemap: https://your-render-domain/sitemap.xml
 def sitemap():
     return '''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://your-render-domain/</loc></url>
-<url><loc>https://your-render-domain/history</loc></url>
-<url><loc>https://your-render-domain/admin</loc></url>
+<url><loc>https://tunesource-web.onrender.com/</loc></url>
+<url><loc>https://tunesource-web.onrender.com/history</loc></url>
+<url><loc>https://tunesource-web.onrender.com/admin</loc></url>
 </urlset>''', 200, {"Content-Type": "application/xml"}
 
 

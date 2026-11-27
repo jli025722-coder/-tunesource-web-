@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://你的链接.onrender.com/sitemap.xml
