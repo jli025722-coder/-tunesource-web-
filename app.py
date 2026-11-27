@@ -25,8 +25,11 @@ def track_info():
         return jsonify({"msg": "Please enter track name"})
     url = f"https://musicbrainz.org/ws/2/recording?query={title}%20{artist}&fmt=json"
     headers = {"User-Agent": "TuneSource/1.0"}
-    res = requests.get(url, headers=headers)
-    return jsonify(res.json())
+    try:
+        res = requests.get(url, headers=headers, timeout=5)
+        return jsonify(res.json())
+    except Exception:
+        return jsonify({"error": "API connection timeout"}), 200
 
 
 @app.route('/api/download', methods=["POST"])
@@ -44,7 +47,7 @@ def add_download():
 @app.route('/api/metrica_visits')
 def get_visits():
     if not TOKEN:
-        return jsonify({"error": "Token not set"}), 500
+        return jsonify({"visits": 0, "note": "Token not set"}), 200
     headers = {"Authorization": f"OAuth {TOKEN}"}
     params = {
         "ids": COUNTER_ID,
@@ -52,8 +55,11 @@ def get_visits():
         "date1": "30daysAgo",
         "date2": "today"
     }
-    resp = requests.get(API_URL, headers=headers, params=params)
-    return jsonify(resp.json())
+    try:
+        resp = requests.get(API_URL, headers=headers, params=params, timeout=5)
+        return jsonify(resp.json())
+    except Exception:
+        return jsonify({"visits": 0, "note": "Yandex API timeout"}), 200
 
 
 @app.route('/')
@@ -91,4 +97,4 @@ def sitemap():
 
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=False)
