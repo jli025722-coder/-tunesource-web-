@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- ===== Google Search Console 验证标签 ===== -->
+    <meta name="google-site-verification" content="替换成谷歌给你的那串code">
     <title>TuneSource — Cyber Music Library</title>
     <meta name="description" content="TuneSource — cyber music hub, preview tracks in real time and search track information." />
-
     <style>
         * {
             box-sizing: border-box;
@@ -393,10 +394,10 @@
                 <div class="cover-box">♪</div>
                 <h4>{{ m.title }}</h4>
                 <div class="artist">{{ m.artist }}</div>
-                <audio controls src="{{ m.preview }}"></audio>
-                <button class="btn btn-primary" onclick="downloadTrack('{{ m.title }}', '{{ m.artist }}')">
-                    Download
-                </button>
+                <audio controls src="{{ m.preview }}">
+                    <button class="btn btn-primary" onclick="downloadTrack('{{ m.title }}', '{{ m.artist }}')">
+                        Download
+                    </button>
             </div>
             {% endfor %}
         </div>

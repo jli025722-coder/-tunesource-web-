@@ -1,17 +1,15 @@
-from flask import Flask, render_template, Response
+from flask import Flask, jsonify, request, render_template, Response
 import datetime
 
 app = Flask(__name__)
 
-# 你的数据
 music_list = [
-    {"id": 1, "title": "Sunny Day", "artist": "Alice", "cover": "cover1.jpg", "url": "#"},
-    {"id": 2, "title": "Midnight Wind", "artist": "Bob", "cover": "cover2.jpg", "url": "#"},
-    {"id": 3, "title": "Ocean Wave", "artist": "Cindy", "cover": "cover3.jpg", "url": "#"}
+    {"id":1, "title":"Sunny Day", "artist":"Alice", "cover":"cover1.jpg", "url":"#"},
+    {"id":2, "title":"Midnight Wind", "artist":"Bob", "cover":"cover2.jpg", "url":"#"},
+    {"id":3, "title":"Ocean Wave", "artist":"Cindy", "cover":"cover3.jpg", "url":"#"}
 ]
 download_records = []
 
-# 改成你的 Render 域名
 SITE_URL = "https://tunesource-web.onrender.com"
 
 @app.route('/')
@@ -26,19 +24,38 @@ def history_page():
 def admin_page():
     return render_template("admin.html", music=music_list)
 
+@app.route('/api/search')
+def api_search():
+    q = request.args.get("q","").lower()
+    res = [m for m in music_list if q in m["title"].lower() or q in m["artist"].lower()]
+    return jsonify(res)
+
+@app.route('/api/download', methods=["POST"])
+def api_download():
+    data = request.get_json()
+    mid = data.get("id")
+    m = next((x for x in music_list if x["id"] == mid), None)
+    if m:
+        download_records.append({
+            "title":m["title"],
+            "artist":m["artist"],
+            "time":datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        })
+        return jsonify({"ok":True})
+    return jsonify({"ok":False})
+
 # robots.txt
 @app.route('/robots.txt')
-def robots():
-    content = f"""User-agent: *
+def robots_txt():
+    txt = f"""User-agent: *
 Allow: /
-
 Sitemap: {SITE_URL}/sitemap.xml
 """
-    return Response(content, mimetype="text/plain")
+    return Response(txt, mimetype="text/plain")
 
 # sitemap.xml
 @app.route('/sitemap.xml')
-def sitemap():
+def sitemap_xml():
     today = datetime.date.today().isoformat()
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -63,11 +80,6 @@ def sitemap():
 </urlset>
 """
     return Response(xml, mimetype="application/xml")
-
-# Google 验证文件
-@app.route('/google9177fc790f1f2176.html')
-def google_verify():
-    return render_template("google9177fc790f1f2176.html")
 
 if __name__ == '__main__':
     app.run(debug=True)
