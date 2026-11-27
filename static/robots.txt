@@ -1,3 +1,21 @@
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+
+User-agent: Baiduspider
+Allow: /
+Disallow: /admin
+
+User-agent: YandexBot
+Allow: /
+Disallow: /admin
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+
 User-agent: *
 Allow: /
-Sitemap: https://你的链接.onrender.com/sitemap.xml
+Disallow: /admin
+
+Sitemap: https://tunesource-web.onrender.com/sitemap.xml

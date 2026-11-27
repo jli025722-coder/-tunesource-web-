@@ -79,9 +79,26 @@ def admin_page():
 
 @app.route('/robots.txt')
 def robots():
-    return """User-agent: *
+    return """User-agent: Googlebot
 Allow: /
 Disallow: /admin
+
+User-agent: Baiduspider
+Allow: /
+Disallow: /admin
+
+User-agent: YandexBot
+Allow: /
+Disallow: /admin
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+
+User-agent: *
+Allow: /
+Disallow: /admin
+
 Sitemap: https://tunesource-web.onrender.com/sitemap.xml
 """, 200, {"Content-Type": "text/plain"}
 
