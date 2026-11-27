@@ -1,117 +1,73 @@
-import os
+from flask import Flask, render_template, Response
 import datetime
-import requests
-from flask import Flask, jsonify, request, render_template
 
 app = Flask(__name__)
 
-COUNTER_ID = "114399307"
-TOKEN = os.getenv("YANDEX_METRICA_TOKEN")
-API_URL = "https://api-metrika.yandex.net/stat/v1/data"
-
+# 你的数据
 music_list = [
-    {"id": 1, "title": "Sunny Day", "artist": "Alice", "cover": "cover1.jpg", "preview": "/static/preview1.mp3"},
-    {"id": 2, "title": "Midnight Wind", "artist": "Bob", "cover": "cover2.jpg", "preview": "/static/preview2.mp3"},
-    {"id": 3, "title": "Ocean Wave", "artist": "Cindy", "cover": "cover3.jpg", "preview": "/static/preview3.mp3"}
+    {"id": 1, "title": "Sunny Day", "artist": "Alice", "cover": "cover1.jpg", "url": "#"},
+    {"id": 2, "title": "Midnight Wind", "artist": "Bob", "cover": "cover2.jpg", "url": "#"},
+    {"id": 3, "title": "Ocean Wave", "artist": "Cindy", "cover": "cover3.jpg", "url": "#"}
 ]
 download_records = []
 
-
-@app.route('/api/track_info')
-def track_info():
-    title = request.args.get('title', '')
-    artist = request.args.get('artist', '')
-    if not title:
-        return jsonify({"msg": "Please enter track name"})
-    url = f"https://musicbrainz.org/ws/2/recording?query={title}%20{artist}&fmt=json"
-    headers = {"User-Agent": "TuneSource/1.0"}
-    try:
-        res = requests.get(url, headers=headers, timeout=5)
-        return jsonify(res.json())
-    except Exception:
-        return jsonify({"error": "API connection timeout"}), 200
-
-
-@app.route('/api/download', methods=["POST"])
-def add_download():
-    data = request.get_json()
-    record = {
-        "title": data["title"],
-        "artist": data["artist"],
-        "time": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    }
-    download_records.append(record)
-    return jsonify({"ok": True})
-
-
-@app.route('/api/metrica_visits')
-def get_visits():
-    if not TOKEN:
-        return jsonify({"visits": 0, "note": "Token not set"}), 200
-    headers = {"Authorization": f"OAuth {TOKEN}"}
-    params = {
-        "ids": COUNTER_ID,
-        "metrics": "ym:s:visits",
-        "date1": "30daysAgo",
-        "date2": "today"
-    }
-    try:
-        resp = requests.get(API_URL, headers=headers, params=params, timeout=5)
-        return jsonify(resp.json())
-    except Exception:
-        return jsonify({"visits": 0, "note": "Yandex API timeout"}), 200
-
+# 改成你的 Render 域名
+SITE_URL = "https://tunesource-web.onrender.com"
 
 @app.route('/')
 def index():
     return render_template("index.html", music=music_list)
 
-
 @app.route('/history')
 def history_page():
     return render_template("history.html", records=download_records)
-
 
 @app.route('/admin')
 def admin_page():
     return render_template("admin.html", music=music_list)
 
-
+# robots.txt
 @app.route('/robots.txt')
 def robots():
-    return """User-agent: Googlebot
+    content = f"""User-agent: *
 Allow: /
-Disallow: /admin
 
-User-agent: Baiduspider
-Allow: /
-Disallow: /admin
+Sitemap: {SITE_URL}/sitemap.xml
+"""
+    return Response(content, mimetype="text/plain")
 
-User-agent: YandexBot
-Allow: /
-Disallow: /admin
-
-User-agent: Bingbot
-Allow: /
-Disallow: /admin
-
-User-agent: *
-Allow: /
-Disallow: /admin
-
-Sitemap: https://tunesource-web.onrender.com/sitemap.xml
-""", 200, {"Content-Type": "text/plain"}
-
-
+# sitemap.xml
 @app.route('/sitemap.xml')
 def sitemap():
-    return '''<?xml version="1.0" encoding="UTF-8"?>
+    today = datetime.date.today().isoformat()
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://tunesource-web.onrender.com/</loc></url>
-<url><loc>https://tunesource-web.onrender.com/history</loc></url>
-<url><loc>https://tunesource-web.onrender.com/admin</loc></url>
-</urlset>''', 200, {"Content-Type": "application/xml"}
+  <url>
+    <loc>{SITE_URL}/</loc>
+    <lastmod>{today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>{SITE_URL}/history</loc>
+    <lastmod>{today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>{SITE_URL}/admin</loc>
+    <lastmod>{today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+</urlset>
+"""
+    return Response(xml, mimetype="application/xml")
 
+# Google 验证文件
+@app.route('/google9177fc790f1f2176.html')
+def google_verify():
+    return render_template("google9177fc790f1f2176.html")
 
 if __name__ == '__main__':
-    app.run(debug=False)
+    app.run(debug=True)
