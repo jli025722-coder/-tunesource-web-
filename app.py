@@ -1,17 +1,38 @@
-from flask import Flask, jsonify, request, render_template, Response
-import datetime
+from flask import Flask, render_template, request, jsonify
+import os
 
 app = Flask(__name__)
 
+# ---------------------- 原有你的音乐数据 ----------------------
 music_list = [
-    {"id":1, "title":"Sunny Day", "artist":"Alice", "cover":"cover1.jpg", "url":"#"},
-    {"id":2, "title":"Midnight Wind", "artist":"Bob", "cover":"cover2.jpg", "url":"#"},
-    {"id":3, "title":"Ocean Wave", "artist":"Cindy", "cover":"cover3.jpg", "url":"#"}
+    {"id":1, "title":"Sunny Day", "artist":"Alice", "cover":"cover1.jpg", "url":"track1.mp3"},
+    {"id":2, "title":"Midnight Wind", "artist":"Bob", "cover":"cover2.jpg", "url":"track2.mp3"},
+    {"id":3, "title":"Ocean Wave", "artist":"Cindy", "cover":"cover3.jpg", "url":"track3.mp3"}
 ]
 download_records = []
 
-SITE_URL = "https://tunesource-web.onrender.com"
+# ---------------------- 新增：FAQ 数据 ----------------------
+faq_data = [
+    {"q":"How to preview music?", "a":"Click the play button on the track card to listen to preview."},
+    {"q":"Is download free?", "a":"Yes, all tracks on TuneSource are free for preview and download in this demo."},
+    {"q":"Where can I find my download history?", "a":"Visit the history page from the navigation menu."}
+]
 
+# ---------------------- 新增：Checklist 数据 ----------------------
+checklist_items = [
+    {"text":"Find desired track", "done":False},
+    {"text":"Preview before download", "done":False},
+    {"text":"Check download history", "done":False},
+    {"text":"Send feedback if you find bugs", "done":False}
+]
+
+# ---------------------- 新增：Blog 文章 ----------------------
+blog_posts = [
+    {"title":"Welcome to TuneSource", "date":"2026-12-03", "content":"TuneSource is a simple music library for preview and download tracks."},
+    {"title":"New music feature update", "date":"2026-12-03", "content":"We added FAQ, feedback, checklist and blog pages for this assignment."}
+]
+
+# ---------------------- 原有路由 ----------------------
 @app.route('/')
 def index():
     return render_template("index.html", music=music_list)
@@ -24,62 +45,46 @@ def history_page():
 def admin_page():
     return render_template("admin.html", music=music_list)
 
-@app.route('/api/search')
-def api_search():
-    q = request.args.get("q","").lower()
-    res = [m for m in music_list if q in m["title"].lower() or q in m["artist"].lower()]
-    return jsonify(res)
+# ---------------------- 新页面路由 ----------------------
+@app.route('/faq')
+def faq():
+    return render_template("faq.html", faq=faq_data)
 
-@app.route('/api/download', methods=["POST"])
-def api_download():
-    data = request.get_json()
-    mid = data.get("id")
-    m = next((x for x in music_list if x["id"] == mid), None)
-    if m:
-        download_records.append({
-            "title":m["title"],
-            "artist":m["artist"],
-            "time":datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        })
-        return jsonify({"ok":True})
-    return jsonify({"ok":False})
+@app.route('/feedback', methods=["GET","POST"])
+def feedback():
+    if request.method == "POST":
+        name = request.form.get("name")
+        message = request.form.get("message")
+        print(f"Feedback received: {name}, {message}")
+    return render_template("feedback.html")
 
-# robots.txt
-@app.route('/robots.txt')
-def robots_txt():
-    txt = f"""User-agent: *
+@app.route('/checklist')
+def checklist():
+    return render_template("checklist.html", items=checklist_items)
+
+@app.route('/blog')
+def blog():
+    return render_template("blog.html", posts=blog_posts)
+
+# robots + sitemap 保留
+@app.route("/robots.txt")
+def robots():
+    return """User-agent: *
 Allow: /
-Sitemap: {SITE_URL}/sitemap.xml
-"""
-    return Response(txt, mimetype="text/plain")
+Disallow: /admin
+Sitemap: https://tunesource-web.onrender.com/sitemap.xml
+""", 200, {"Content-Type":"text/plain"}
 
-# sitemap.xml
-@app.route('/sitemap.xml')
-def sitemap_xml():
-    today = datetime.date.today().isoformat()
-    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+@app.route("/sitemap.xml")
+def sitemap():
+    return '''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>{SITE_URL}/</loc>
-    <lastmod>{today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>{SITE_URL}/history</loc>
-    <lastmod>{today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>{SITE_URL}/admin</loc>
-    <lastmod>{today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-</urlset>
-"""
-    return Response(xml, mimetype="application/xml")
+<url><loc>https://tunesource-web.onrender.com/</loc></url>
+<url><loc>https://tunesource-web.onrender.com/faq</loc></url>
+<url><loc>https://tunesource-web.onrender.com/feedback</loc></url>
+<url><loc>https://tunesource-web.onrender.com/checklist</loc></url>
+<url><loc>https://tunesource-web.onrender.com/blog</loc></url>
+</urlset>''', 200, {"Content-Type":"application/xml"}
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     app.run(debug=True)

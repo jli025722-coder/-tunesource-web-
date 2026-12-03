@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback | TuneSource</title>
+    <style>
+        body{background:#05070f;color:#e6f1ff;font-family:Arial;padding:2rem;}
+        nav a{color:#66aaff;margin-right:10px;}
+        form{margin-top:2rem;}
+        input,textarea{width:300px;padding:8px;margin:6px 0;}
+        button{padding:8px 16px;cursor:pointer;}
+    </style>
+</head>
+<body>
+<nav>
+    <a href="/">Home</a>
+    <a href="/faq">FAQ</a>
+    <a href="/feedback">Feedback</a>
+    <a href="/checklist">Checklist</a>
+    <a href="/blog">Blog</a>
+</nav>
+<h1>Feedback Page</h1>
+<form method="POST">
+    <label>Name:</label>
+    <input type="text" name="name" required><br>
+    <label>Message:</label><br>
+    <textarea name="message" rows="4" required></textarea><br>
+    <button type="submit">Send Feedback</button>
+</form>
+</body>
+</html>

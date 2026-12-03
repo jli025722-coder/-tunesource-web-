@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | TuneSource</title>
+    <style>
+        body{background:#05070f;color:#e6f1ff;font-family:Arial;padding:2rem;}
+        nav a{color:#66aaff;margin-right:10px;}
+        .post{border:1px solid #223355;padding:1rem;margin:1rem 0;border-radius:8px;}
+    </style>
+</head>
+<body>
+<nav>
+    <a href="/">Home</a>
+    <a href="/faq">FAQ</a>
+    <a href="/feedback">Feedback</a>
+    <a href="/checklist">Checklist</a>
+    <a href="/blog">Blog</a>
+</nav>
+<h1>Blog</h1>
+{% for post in posts %}
+<div class="post">
+    <h2>{{ post.title }}</h2>
+    <small>{{ post.date }}</small>
+    <p>{{ post.content }}</p>
+</div>
+{% endfor %}
+</body>
+</html>
