@@ -25,17 +25,17 @@ blog_posts = [
     {
         "slug": "free-music",
         "title": "How to Find Free Online Music",
-        "content": "This article explains how users can search and preview free music tracks safely."
+        "content": "Many people are looking for high‑quality music they can preview without paying expensive subscription fees. Not all free music online is safe; some websites host copyrighted tracks without permission. On TuneSource, users can preview music legally in the browser. You do not need to create an account or install extra software. Simply open the website, browse the track cards, and press the play button. When you find a song you enjoy, you can save your download record to review later in the history page. Always make sure you respect artist copyright when you use free‑to‑preview music resources."
     },
     {
         "slug": "cyber-music",
         "title": "What Is Cyber Music",
-        "content": "Cyber music uses electronic sounds, futuristic rhythm and digital atmosphere."
+        "content": "Cyber music is a modern electronic music style inspired by science‑fiction and futuristic digital worlds. It often uses bright synthesizer sounds, pulsing beats, atmospheric background effects and reverb. This genre connects to cyberpunk visual culture: neon lights, digital cities and virtual reality environments. Many cyber‑music creators combine old‑school electronic sounds with new digital production tools. On TuneSource, our sample tracks follow this cyber‑music aesthetic. Understanding this genre helps listeners recognise electronic sound features and appreciate digital music creation."
     },
     {
         "slug": "music-preview",
-        "title": "Why Real-time Music Preview Matters",
-        "content": "Preview helps users decide whether they like a track before saving it."
+        "title": "Why Real‑time Music Preview Matters",
+        "content": "Real‑time music preview lets users listen to part of a track before they decide to save or collect it. Without preview function, users may waste time saving music they actually dislike. The preview player on TuneSource works directly inside the web page. You can adjust volume, pause playback and switch between different tracks quickly. This feature improves user experience: visitors can evaluate rhythm, melody and vocal style in seconds. For web‑site SEO, good user experience also keeps visitors staying longer on your content silo pages, which helps search‑engines understand your music‑related topic."
     }
 ]
 
@@ -45,7 +45,7 @@ def index():
     return render_template("index.html", music=music_list)
 
 
-# ----- Level 2: Child pages -----
+# ----- Level 2 二级页面 -----
 @app.route("/blog")
 def blog():
     return render_template("blog.html", posts=blog_posts)
@@ -66,7 +66,7 @@ def checklist():
     return render_template("checklist.html")
 
 
-# ----- Level 3: Grandchild pages -----
+# ----- Level3 三级文章页面 -----
 @app.route("/blog/<slug>")
 def blog_detail(slug):
     post = next((p for p in blog_posts if p["slug"] == slug), None)
