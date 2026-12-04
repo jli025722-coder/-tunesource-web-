@@ -1,30 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog | TuneSource</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Blog — TuneSource</title>
+    <meta name="description" content="Blog articles about cyber music, free online music and music preview." />
     <style>
-        body{background:#05070f;color:#e6f1ff;font-family:Arial;padding:2rem;}
-        nav a{color:#66aaff;margin-right:10px;}
-        .post{border:1px solid #223355;padding:1rem;margin:1rem 0;border-radius:8px;}
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { background: #05070f; color: #e6f1ff; min-height: 100vh; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 24px; }
+        .nav { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+        .nav a { color: #7dd3fc; text-decoration: none; }
+        h1 { color: #00e5ff; margin-bottom: 20px; }
+        .card { border: 1px solid rgba(0,229,255,.3); padding: 18px; margin: 12px 0; border-radius: 12px; background: rgba(10,18,40,.5); }
+        .card a { color: #7dd3fc; text-decoration: none; }
+        .card p { color: #8fb3d8; margin-top: 8px; line-height: 1.6; }
     </style>
 </head>
 <body>
-<nav>
-    <a href="/">Home</a>
-    <a href="/faq">FAQ</a>
-    <a href="/feedback">Feedback</a>
-    <a href="/checklist">Checklist</a>
-    <a href="/blog">Blog</a>
-</nav>
-<h1>Blog</h1>
-{% for post in posts %}
-<div class="post">
-    <h2>{{ post.title }}</h2>
-    <small>{{ post.date }}</small>
-    <p>{{ post.content }}</p>
+<div class="container">
+    <div class="nav">
+        <a href="/">← Home (Cornerstone)</a>
+        <a href="/faq">FAQ</a>
+    </div>
+    <h1>Music Blog (Child Page)</h1>
+    {% for p in posts %}
+    <div class="card">
+        <h2><a href="/blog/{{ p.slug }}">{{ p.title }}</a></h2>
+        <p>{{ p.content }}</p>
+    </div>
+    {% endfor %}
 </div>
-{% endfor %}
 </body>
 </html>
