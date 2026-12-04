@@ -4,27 +4,38 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{{ post.title }} — TuneSource</title>
-    <meta name="description" content="{{ post.content }}" />
+    <meta name="description" content="{{ post.content[:160] }}" />
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-        body { background: #05070f; color: #e6f1ff; min-height: 100vh; }
-        .container { max-width: 900px; margin: 0 auto; padding: 24px; }
-        .nav { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
-        .nav a { color: #7dd3fc; text-decoration: none; }
-        h1 { color: #00e5ff; margin-bottom: 14px; }
-        p { color: #cfe9ff; line-height: 1.7; }
-        h3 { margin: 28px 0 12px; color: #00ffc8; }
-        .related a { display: block; color: #7dd3fc; margin: 8px 0; text-decoration: none; }
+        body { background: #05070f; color: #e6f1ff; min-height:100vh; }
+        .container { max-width:900px; margin:0 auto; padding:24px; }
+        .nav { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:24px; }
+        .nav a { color:#7dd3fc; text-decoration:none; }
+        h1 { color:#00e5ff; margin-bottom:14px; }
+        p { color:#cfe9ff; line-height:1.7; margin-bottom:16px; }
+        h3 { margin:28px 0 12px; color:#00ffc8; }
+        .related a { display:block; color:#7dd3fc; margin:8px 0; text-decoration:none; }
+        .sub-section{border:1px solid #224466; padding:14px; border-radius:10px; margin:12px 0;}
     </style>
 </head>
 <body>
 <div class="container">
     <div class="nav">
-        <a href="/">Home</a>
-        <a href="/blog">← Blog (Parent)</a>
+        <a href="/">🏠 Home(L1)</a>
+        <a href="/blog">← Blog(L2)</a>
     </div>
-    <h1>{{ post.title }}</h1>
+
+    <h1>{{ post.title }} (L3 Page)</h1>
     <p>{{ post.content }}</p>
+
+    {% if subpages %}
+    <h3>📎 Deep‑dive sub‑articles (L4 deeper level)</h3>
+    {% for sub in subpages %}
+    <div class="sub-section">
+        <a href="/blog/{{post.slug}}/{{sub.slug}}">{{sub.title}}</a>
+    </div>
+    {% endfor %}
+    {% endif %}
 
     <h3>Related Articles</h3>
     <div class="related">
@@ -34,6 +45,7 @@
         {% endif %}
         {% endfor %}
     </div>
+
 </div>
 </body>
 </html>

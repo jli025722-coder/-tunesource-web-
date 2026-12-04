@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{subpage.title}} — TuneSource</title>
+    <meta name="description" content="{{ subpage.content[:160] }}" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { background:#05070f; color:#e6f1ff; min‑height:100vh; }
+        .container { max‑width:850px; margin:0 auto; padding:24px; }
+        .nav { display:flex; gap:12px; flex‑wrap:wrap; margin‑bottom:24px; }
+        .nav a { color:#7dd3fc; text‑decoration:none; }
+        h1 { color:#00e5ff; margin‑bottom:14px; }
+        p { color:#cfe9ff; line‑height:1.7; margin‑bottom:16px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="nav">
+        <a href="/">🏠 Home(L1)</a>
+        <a href="/blog">← Blog(L2)</a>
+        <a href="/blog/{{parent_post.slug}}">← Back to parent L3 article: {{parent_post.title}}</a>
+    </div>
+
+    <h1>{{ subpage.title }} (L4 Deep‑dive Page)</h1>
+    <p>{{ subpage.content }}</p>
+
+</div>
+</body>
+</html>
