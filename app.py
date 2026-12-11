@@ -19,125 +19,149 @@ REGION_RULES = {
 TRANSLATIONS = {
     "en": {
         "site_name": "TUNESOURCE",
-        "hero_title": "CYBER MUSIC HUB",
-        "hero_subtitle": "Real-time Music Preview & Track Information Lookup",
-        "preview_title": "REAL-TIME MUSIC PREVIEW",
-        "search_title": "TRACK INFORMATION LOOKUP",
-        "search_btn": "Search",
-        "download": "Download",
-        "blog": "Blog",
+        "home": "Home",
         "faq": "FAQ",
         "feedback": "Feedback",
         "checklist": "Checklist",
+        "blog": "Blog",
         "history": "History",
         "admin": "Admin",
-        "home": "Home",
-        "lang_label": "Language",
-        "geo_title": "Geo-IP Content Personalization",
+        "hero_title": "CYBER MUSIC HUB",
+        "hero_subtitle": "Real-time Music Preview & Track Information Lookup",
+        "online": "SYSTEM ONLINE",
+        "tracks": "3 TRACKS",
+        "ready": "READY",
+        "geo_title": "GEO-IP CONTENT PERSONALIZATION",
+        "switch_region": "Switch region manually:",
         "country_label": "Country code",
         "region_label": "Region",
-        "switch_region": "Switch region manually",
+        "preview_title": "REAL-TIME MUSIC PREVIEW",
+        "download": "Download",
+        "search_title": "TRACK INFORMATION LOOKUP",
+        "track_name_ph": "Track Name",
+        "artist_ph": "Artist",
+        "search_btn": "Search",
+        "no_result": "No information yet",
+        "js_counter": "SELF-WRITTEN JS COUNTER",
+        "visits": "Visits",
+        "metrica_label": "YANDEX METRICA API",
+        "loading": "Loading...",
+        "no_data": "No data available",
+        "load_failed": "Failed to load data",
+        "status": "STATUS",
+        "tracks_label": "TRACKS",
+        "version": "SYSTEM: v2.0 Cyber",
         "related": "Related Articles",
+        "back_home": "Back Home",
         "related_text": "Back to parent article",
+        "your_name": "Your name",
+        "your_message": "Your message",
+        "send": "Send",
+        "added_history": "Added to download history",
+        "not_found": "No information found",
         "region_content": {
-            "eastern_europe": {
-                "title": "Eastern Europe content",
-                "text": "Local preview and news for Belarus and Russia."
-            },
-            "asia": {
-                "title": "Asia content",
-                "text": "Regional recommendations for China and Singapore."
-            },
-            "north_america": {
-                "title": "North America content",
-                "text": "Special content for the United States and Canada."
-            },
-            "default": {
-                "title": "International content",
-                "text": "General TuneSource content for all visitors."
-            }
+            "eastern_europe": {"title": "Eastern Europe content", "text": "Local preview and news for Belarus and Russia."},
+            "asia": {"title": "Asia content", "text": "Regional recommendations for China and Singapore."},
+            "north_america": {"title": "North America content", "text": "Special content for the United States and Canada."},
+            "default": {"title": "International content", "text": "General TuneSource content for all visitors."}
         }
     },
     "ru": {
         "site_name": "TUNESOURCE",
-        "hero_title": "КИБЕР МУЗЫКАЛЬНЫЙ ХАБ",
-        "hero_subtitle": "Предпросмотр музыки в реальном времени и поиск информации о треках",
-        "preview_title": "ПРЕДПРОСМОТР МУЗЫКИ В РЕАЛЬНОМ ВРЕМЕНИ",
-        "search_title": "ПОИСК ИНФОРМАЦИИ О ТРЕКЕ",
-        "search_btn": "Найти",
-        "download": "Скачать",
-        "blog": "Блог",
-        "faq": "Часто задаваемые вопросы",
+        "home": "Главная",
+        "faq": "FAQ",
         "feedback": "Обратная связь",
         "checklist": "Чек-лист",
+        "blog": "Блог",
         "history": "История",
         "admin": "Админ",
-        "home": "Главная",
-        "lang_label": "Язык",
-        "geo_title": "Персонализация контента по Geo-IP",
+        "hero_title": "КИБЕР МУЗЫКАЛЬНЫЙ ХАБ",
+        "hero_subtitle": "Предпросмотр музыки в реальном времени и поиск информации о треках",
+        "online": "СИСТЕМА ОНЛАЙН",
+        "tracks": "3 ТРЕКА",
+        "ready": "ГОТОВО",
+        "geo_title": "ПЕРСОНАЛИЗАЦИЯ ПО GEO-IP",
+        "switch_region": "Ручной выбор региона:",
         "country_label": "Код страны",
         "region_label": "Регион",
-        "switch_region": "Ручной выбор региона",
+        "preview_title": "ПРЕДПРОСМОТР МУЗЫКИ",
+        "download": "Скачать",
+        "search_title": "ПОИСК ИНФОРМАЦИИ О ТРЕКЕ",
+        "track_name_ph": "Название трека",
+        "artist_ph": "Исполнитель",
+        "search_btn": "Найти",
+        "no_result": "Информации пока нет",
+        "js_counter": "СЧЕТЧИК НА JS",
+        "visits": "Посещения",
+        "metrica_label": "API ЯНДЕКС МЕТРИКА",
+        "loading": "Загрузка...",
+        "no_data": "Нет данных",
+        "load_failed": "Не удалось загрузить данные",
+        "status": "СТАТУС",
+        "tracks_label": "ТРЕКИ",
+        "version": "СИСТЕМА: v2.0 Cyber",
         "related": "Связанные статьи",
+        "back_home": "На главную",
         "related_text": "Вернуться к родительской статье",
+        "your_name": "Ваше имя",
+        "your_message": "Ваше сообщение",
+        "send": "Отправить",
+        "added_history": "Добавлено в историю загрузок",
+        "not_found": "Информация не найдена",
         "region_content": {
-            "eastern_europe": {
-                "title": "Контент для Восточной Европы",
-                "text": "Локальные превью и новости для Беларуси и России."
-            },
-            "asia": {
-                "title": "Контент для Азии",
-                "text": "Региональные рекомендации для Китая и Сингапура."
-            },
-            "north_america": {
-                "title": "Контент для Северной Америки",
-                "text": "Специальный контент для США и Канады."
-            },
-            "default": {
-                "title": "Международный контент",
-                "text": "Общий контент TuneSource для всех посетителей."
-            }
+            "eastern_europe": {"title": "Контент для Восточной Европы", "text": "Локальные превью и новости для Беларуси и России."},
+            "asia": {"title": "Контент для Азии", "text": "Региональные рекомендации для Китая и Сингапура."},
+            "north_america": {"title": "Контент для Северной Америки", "text": "Специальный контент для США и Канады."},
+            "default": {"title": "Международный контент", "text": "Общий контент TuneSource для всех посетителей."}
         }
     },
     "zh": {
         "site_name": "TUNESOURCE",
-        "hero_title": "赛博音乐中心",
-        "hero_subtitle": "实时音乐预览与曲目信息查询",
-        "preview_title": "实时音乐预览",
-        "search_title": "曲目信息查询",
-        "search_btn": "搜索",
-        "download": "下载",
-        "blog": "博客",
+        "home": "首页",
         "faq": "常见问题",
         "feedback": "反馈",
         "checklist": "清单",
-        "history": "记录",
+        "blog": "博客",
+        "history": "历史记录",
         "admin": "管理",
-        "home": "首页",
-        "lang_label": "语言",
+        "hero_title": "赛博音乐中心",
+        "hero_subtitle": "实时音乐预览与曲目信息查询",
+        "online": "系统在线",
+        "tracks": "3 首曲目",
+        "ready": "就绪",
         "geo_title": "IP 地区内容个性化",
+        "switch_region": "手动切换地区：",
         "country_label": "国家代码",
         "region_label": "地区",
-        "switch_region": "手动切换地区",
+        "preview_title": "实时音乐预览",
+        "download": "下载",
+        "search_title": "曲目信息查询",
+        "track_name_ph": "曲目名称",
+        "artist_ph": "歌手",
+        "search_btn": "搜索",
+        "no_result": "暂无信息",
+        "js_counter": "JS 本地计数器",
+        "visits": "访问量",
+        "metrica_label": "Yandex 统计 API",
+        "loading": "加载中...",
+        "no_data": "暂无数据",
+        "load_failed": "数据加载失败",
+        "status": "状态",
+        "tracks_label": "曲目",
+        "version": "系统：v2.0 Cyber",
         "related": "相关文章",
+        "back_home": "返回首页",
         "related_text": "返回上级文章",
+        "your_name": "你的名字",
+        "your_message": "你的留言",
+        "send": "发送",
+        "added_history": "已加入下载历史",
+        "not_found": "未找到信息",
         "region_content": {
-            "eastern_europe": {
-                "title": "东欧内容",
-                "text": "面向白俄罗斯与俄罗斯的本地预览和资讯。"
-            },
-            "asia": {
-                "title": "亚洲内容",
-                "text": "面向中国、新加坡的地区推荐。"
-            },
-            "north_america": {
-                "title": "北美内容",
-                "text": "面向美国、加拿大的专属内容。"
-            },
-            "default": {
-                "title": "国际内容",
-                "text": "面向所有访客的 TuneSource 通用内容。"
-            }
+            "eastern_europe": {"title": "东欧内容", "text": "面向白俄罗斯与俄罗斯的本地预览和资讯。"},
+            "asia": {"title": "亚洲内容", "text": "面向中国、新加坡的地区推荐。"},
+            "north_america": {"title": "北美内容", "text": "面向美国、加拿大的专属内容。"},
+            "default": {"title": "国际内容", "text": "面向所有访客的 TuneSource 通用内容。"}
         }
     }
 }
@@ -195,14 +219,17 @@ blog_subpages = [
     }
 ]
 
+
 def get_lang():
     return session.get("lang", "en")
+
 
 def get_client_ip():
     forwarded = request.headers.get("X-Forwarded-For", "")
     if forwarded:
         return forwarded.split(",")[0].strip()
     return request.remote_addr or ""
+
 
 def get_country_code(ip):
     manual_cc = session.get("manual_country")
@@ -229,17 +256,20 @@ def get_country_code(ip):
         pass
     return ""
 
+
 def get_region(country_code):
     for region, countries in REGION_RULES.items():
         if country_code in countries:
             return region
     return "default"
 
+
 @app.route("/lang/<lang>")
 def set_language(lang):
     if lang in TRANSLATIONS:
         session["lang"] = lang
     return redirect(request.referrer or url_for("index"))
+
 
 @app.context_processor
 def inject_globals():
@@ -257,31 +287,38 @@ def inject_globals():
         "regional_content": t["region_content"][region]
     }
 
+
 @app.route("/setregion/<cc>")
 def setregion(cc):
     cc = cc.upper()
     session["manual_country"] = cc
     return redirect(request.referrer or "/")
 
+
 @app.route("/")
 def index():
     return render_template("index.html", music=music_list)
+
 
 @app.route("/blog")
 def blog():
     return render_template("blog.html", posts=blog_posts)
 
+
 @app.route("/faq")
 def faq():
     return render_template("faq.html", faqs=faq_data)
+
 
 @app.route("/feedback")
 def feedback():
     return render_template("feedback.html")
 
+
 @app.route("/checklist")
 def checklist():
     return render_template("checklist.html")
+
 
 @app.route("/blog/<slug>")
 def blog_detail(slug):
@@ -289,19 +326,23 @@ def blog_detail(slug):
     subs = [s for s in blog_subpages if s["parent_slug"] == slug]
     return render_template("blog_detail.html", post=post, posts=blog_posts, subpages=subs)
 
+
 @app.route("/blog/<parent_slug>/<sub_slug>")
 def blog_sub_detail(parent_slug, sub_slug):
     parent_post = next((p for p in blog_posts if p["slug"] == parent_slug), None)
     subpage = next((s for s in blog_subpages if s["slug"] == sub_slug and s["parent_slug"] == parent_slug), None)
     return render_template("blog_sub_detail.html", parent_post=parent_post, subpage=subpage)
 
+
 @app.route("/history")
 def history_page():
     return render_template("history.html", records=download_records)
 
+
 @app.route("/admin")
 def admin_page():
     return render_template("admin.html", music=music_list)
+
 
 @app.route("/api/download", methods=["POST"])
 def api_download():
@@ -309,11 +350,13 @@ def api_download():
     download_records.append(data)
     return jsonify({"status": "ok"})
 
+
 @app.route("/api/track_info")
 def track_info():
     title = request.args.get("title", "")
     artist = request.args.get("artist", "")
     return jsonify({"title": title, "artist": artist, "genre": "Cyber / Electronic"})
+
 
 @app.route("/api/geo")
 def geo_api():
@@ -324,8 +367,9 @@ def geo_api():
         "ip": ip,
         "country_code": cc,
         "region": reg,
-        "content": TRANSLATIONS["en"]["region_content"][reg]
+        "content": TRANSLATIONS[get_lang()]["region_content"][reg]
     })
+
 
 @app.route("/api/metrica_visits")
 def metrica_visits():
@@ -340,6 +384,7 @@ def metrica_visits():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
+
 @app.route("/robots.txt")
 def robots():
     txt = """User-agent: *
@@ -349,6 +394,7 @@ Disallow: /admin
 Sitemap: https://tunesource-web.onrender.com/sitemap.xml
 """
     return txt, 200, {"Content-Type": "text/plain"}
+
 
 @app.route("/sitemap.xml")
 def sitemap():
@@ -366,6 +412,7 @@ def sitemap():
 </urlset>
 """
     return xml, 200, {"Content-Type": "application/xml"}
+
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))

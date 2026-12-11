@@ -1,8 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
     <!-- ===== Google Search Console 验证标签 ===== -->
     <meta name="google-site-verification" content="stoSmS7xQ_4-xw2pwh23an6zsL7DINdywmCyvRz-OBE" />
     <title>TuneSource — Cyber Music Library</title>
@@ -367,56 +370,62 @@
 
 <div class="container">
     <nav class="navbar">
-        <div class="logo">◆ TUNESOURCE</div>
+        <div class="logo">◆ {{ t.site_name }}</div>
         <div class="nav-links">
-            <a href="/" class="btn btn-primary">Home</a>
-            <a href="/faq" class="btn">FAQ</a>
-            <a href="/feedback" class="btn">Feedback</a>
-            <a href="/checklist" class="btn">Checklist</a>
-            <a href="/blog" class="btn">Blog</a>
-            <a href="/history" class="btn">History</a>
-            <a href="/admin" class="btn">Admin</a>
+            <a href="/" class="btn btn-primary">{{ t.home }}</a>
+            <a href="/faq" class="btn">{{ t.faq }}</a>
+            <a href="/feedback" class="btn">{{ t.feedback }}</a>
+            <a href="/checklist" class="btn">{{ t.checklist }}</a>
+            <a href="/blog" class="btn">{{ t.blog }}</a>
+            <a href="/history" class="btn">{{ t.history }}</a>
+            <a href="/admin" class="btn">{{ t.admin }}</a>
+            <a href="/lang/en" class="btn">EN</a>
+            <a href="/lang/ru" class="btn">RU</a>
+            <a href="/lang/zh" class="btn">中文</a>
         </div>
     </nav>
 
     <div class="hero">
-        <h1>CYBER MUSIC HUB</h1>
-        <p>Real-time Music Preview & Track Information Lookup</p>
+        <h1>{{ t.hero_title }}</h1>
+        <p>{{ t.hero_subtitle }}</p>
         <div class="status-bar">
-            <div class="status-item">● SYSTEM ONLINE</div>
-            <div class="status-item">● 3 TRACKS</div>
-            <div class="status-item">● READY</div>
+            <div class="status-item">● {{ t.online }}</div>
+            <div class="status-item">● {{ t.tracks }}</div>
+            <div class="status-item">● {{ t.ready }}</div>
         </div>
     </div>
 
     <!-- GeoIP + Manual Region Switch Panel -->
     <div class="tool-panel">
-        <h3>🌐 GEO-IP CONTENT PERSONALIZATION</h3>
+        <h3>🌐 {{ t.geo_title }}</h3>
         <div style="margin-bottom:12px;">
-            <span>Switch region manually:</span>
-            <a href="/setregion/BY" class="btn" style="padding:6px 10px; font-size:12px;">Belarus</a>
-            <a href="/setregion/CN" class="btn" style="padding:6px 10px; font-size:12px;">China</a>
-            <a href="/setregion/US" class="btn" style="padding:6px 10px; font-size:12px;">USA</a>
+            <span>{{ t.switch_region }}</span>
+            <a href="/setregion/BY" class="btn" style="padding:6px 10px; font-size:12px;">BY</a>
+            <a href="/setregion/RU" class="btn" style="padding:6px 10px; font-size:12px;">RU</a>
+            <a href="/setregion/CN" class="btn" style="padding:6px 10px; font-size:12px;">CN</a>
+            <a href="/setregion/SG" class="btn" style="padding:6px 10px; font-size:12px;">SG</a>
+            <a href="/setregion/US" class="btn" style="padding:6px 10px; font-size:12px;">US</a>
+            <a href="/setregion/CA" class="btn" style="padding:6px 10px; font-size:12px;">CA</a>
         </div>
-        <p>Country code: <strong>{{ country_code }}</strong></p>
-        <p>Region: <strong>{{ region }}</strong></p>
+        <p>{{ t.country_label }}: <strong>{{ country_code }}</strong></p>
+        <p>{{ t.region_label }}: <strong>{{ region }}</strong></p>
         <h4 style="margin-top:10px; color:#b14bff;">{{ regional_content.title }}</h4>
         <p>{{ regional_content.text }}</p>
     </div>
 
     <!-- 功能1：实时音乐播放 -->
     <div class="tool-panel">
-        <h3>▶ REAL-TIME MUSIC PREVIEW</h3>
+        <h3>▶ {{ t.preview_title }}</h3>
         <div class="track-grid">
             {% for m in music %}
             <div class="track-card">
                 <div class="cover-box">♪</div>
                 <h4>{{ m.title }}</h4>
                 <div class="artist">{{ m.artist }}</div>
-                <audio controls src="{{ m.preview }}">
-                    <button class="btn btn-primary" onclick="downloadTrack('{{ m.title }}', '{{ m.artist }}')">
-                        Download
-                    </button>
+                <audio controls src="{{ m.preview }}"></audio>
+                <button class="btn btn-primary" onclick="downloadTrack('{{ m.title }}', '{{ m.artist }}')">
+                    {{ t.download }}
+                </button>
             </div>
             {% endfor %}
         </div>
@@ -424,35 +433,37 @@
 
     <!-- 功能2：曲目信息查询 -->
     <div class="tool-panel">
-        <h3>🔍 TRACK INFORMATION LOOKUP</h3>
+        <h3>🔍 {{ t.search_title }}</h3>
         <div class="search-row">
-            <input id="trackName" placeholder="Track Name" />
-            <input id="artistName" placeholder="Artist" />
-            <button class="btn btn-primary" onclick="getTrackInfo()">Search</button>
+            <input id="trackName" placeholder="{{ t.track_name_ph }}" />
+            <input id="artistName" placeholder="{{ t.artist_ph }}" />
+            <button class="btn btn-primary" onclick="getTrackInfo()">{{ t.search_btn }}</button>
         </div>
-        <div id="trackResult">No information yet</div>
+        <div id="trackResult">{{ t.no_result }}</div>
     </div>
 
     <!-- 访问统计 -->
     <div class="counter-grid">
         <div class="counter-block">
-            <h4>SELF-WRITTEN JS COUNTER</h4>
-            <p>Visits: <span id="jsVisitCounter">0</span></p>
+            <h4>{{ t.js_counter }}</h4>
+            <p>{{ t.visits }}: <span id="jsVisitCounter">0</span></p>
         </div>
         <div class="counter-block">
-            <h4>YANDEX METRICA API</h4>
-            <p id="metricaResult">Loading...</p>
+            <h4>{{ t.metrica_label }}</h4>
+            <p id="metricaResult">{{ t.loading }}</p>
         </div>
     </div>
 
     <div class="footer">
-        <div class="item">STATUS: <span>Connected</span></div>
-        <div class="item">TRACKS: <span>3</span></div>
-        <div class="item">SYSTEM: <span>v2.0 Cyber</span></div>
+        <div class="item">{{ t.status }}: <span>Connected</span></div>
+        <div class="item">{{ t.tracks_label }}: <span>3</span></div>
+        <div class="item">{{ t.version }}</div>
     </div>
 </div>
 
 <script>
+    const I18N = {{ t | tojson }};
+
     // 粒子背景
     const canvas = document.getElementById("particles");
     const ctx = canvas.getContext("2d");
@@ -514,16 +525,16 @@
 
     // 功能2：查询歌曲信息
     function getTrackInfo() {
-        let t = document.getElementById('trackName').value;
+        let tt = document.getElementById('trackName').value;
         let a = document.getElementById('artistName').value;
 
-        fetch(`/api/track_info?title=${encodeURIComponent(t)}&artist=${encodeURIComponent(a)}`)
+        fetch(`/api/track_info?title=${encodeURIComponent(tt)}&artist=${encodeURIComponent(a)}`)
             .then(r => r.json())
             .then(data => {
                 let rec = data.recordings?.[0];
 
                 if (!rec) {
-                    document.getElementById('trackResult').textContent = "No information found";
+                    document.getElementById('trackResult').textContent = I18N.not_found;
                     return;
                 }
 
@@ -544,7 +555,7 @@
             body: JSON.stringify({ title, artist })
         });
 
-        alert("Added to download history");
+        alert(I18N.added_history);
     }
 
     // 本地计数器
@@ -571,11 +582,11 @@
                 document.getElementById("metricaResult").innerText =
                     `Total Visits: ${data.data[0].metrics[0]}`;
             } else {
-                document.getElementById("metricaResult").innerText = "No data available";
+                document.getElementById("metricaResult").innerText = I18N.no_data;
             }
         })
         .catch(() => {
-            document.getElementById("metricaResult").innerText = "Failed to load data";
+            document.getElementById("metricaResult").innerText = I18N.load_failed;
         });
 </script>
 </body>
