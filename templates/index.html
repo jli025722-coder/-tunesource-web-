@@ -389,6 +389,21 @@
         </div>
     </div>
 
+    <!-- GeoIP + Manual Region Switch Panel -->
+    <div class="tool-panel">
+        <h3>🌐 GEO-IP CONTENT PERSONALIZATION</h3>
+        <div style="margin-bottom:12px;">
+            <span>Switch region manually:</span>
+            <a href="/setregion/BY" class="btn" style="padding:6px 10px; font-size:12px;">Belarus</a>
+            <a href="/setregion/CN" class="btn" style="padding:6px 10px; font-size:12px;">China</a>
+            <a href="/setregion/US" class="btn" style="padding:6px 10px; font-size:12px;">USA</a>
+        </div>
+        <p>Country code: <strong>{{ country_code }}</strong></p>
+        <p>Region: <strong>{{ region }}</strong></p>
+        <h4 style="margin-top:10px; color:#b14bff;">{{ regional_content.title }}</h4>
+        <p>{{ regional_content.text }}</p>
+    </div>
+
     <!-- 功能1：实时音乐播放 -->
     <div class="tool-panel">
         <h3>▶ REAL-TIME MUSIC PREVIEW</h3>
