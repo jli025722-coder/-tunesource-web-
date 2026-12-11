@@ -57,6 +57,88 @@ TRANSLATIONS = {
                 "text": "General TuneSource content for all visitors."
             }
         }
+    },
+    "ru": {
+        "site_name": "TUNESOURCE",
+        "hero_title": "КИБЕР МУЗЫКАЛЬНЫЙ ХАБ",
+        "hero_subtitle": "Предпросмотр музыки в реальном времени и поиск информации о треках",
+        "preview_title": "ПРЕДПРОСМОТР МУЗЫКИ В РЕАЛЬНОМ ВРЕМЕНИ",
+        "search_title": "ПОИСК ИНФОРМАЦИИ О ТРЕКЕ",
+        "search_btn": "Найти",
+        "download": "Скачать",
+        "blog": "Блог",
+        "faq": "Часто задаваемые вопросы",
+        "feedback": "Обратная связь",
+        "checklist": "Чек-лист",
+        "history": "История",
+        "admin": "Админ",
+        "home": "Главная",
+        "lang_label": "Язык",
+        "geo_title": "Персонализация контента по Geo-IP",
+        "country_label": "Код страны",
+        "region_label": "Регион",
+        "switch_region": "Ручной выбор региона",
+        "related": "Связанные статьи",
+        "related_text": "Вернуться к родительской статье",
+        "region_content": {
+            "eastern_europe": {
+                "title": "Контент для Восточной Европы",
+                "text": "Локальные превью и новости для Беларуси и России."
+            },
+            "asia": {
+                "title": "Контент для Азии",
+                "text": "Региональные рекомендации для Китая и Сингапура."
+            },
+            "north_america": {
+                "title": "Контент для Северной Америки",
+                "text": "Специальный контент для США и Канады."
+            },
+            "default": {
+                "title": "Международный контент",
+                "text": "Общий контент TuneSource для всех посетителей."
+            }
+        }
+    },
+    "zh": {
+        "site_name": "TUNESOURCE",
+        "hero_title": "赛博音乐中心",
+        "hero_subtitle": "实时音乐预览与曲目信息查询",
+        "preview_title": "实时音乐预览",
+        "search_title": "曲目信息查询",
+        "search_btn": "搜索",
+        "download": "下载",
+        "blog": "博客",
+        "faq": "常见问题",
+        "feedback": "反馈",
+        "checklist": "清单",
+        "history": "记录",
+        "admin": "管理",
+        "home": "首页",
+        "lang_label": "语言",
+        "geo_title": "IP 地区内容个性化",
+        "country_label": "国家代码",
+        "region_label": "地区",
+        "switch_region": "手动切换地区",
+        "related": "相关文章",
+        "related_text": "返回上级文章",
+        "region_content": {
+            "eastern_europe": {
+                "title": "东欧内容",
+                "text": "面向白俄罗斯与俄罗斯的本地预览和资讯。"
+            },
+            "asia": {
+                "title": "亚洲内容",
+                "text": "面向中国、新加坡的地区推荐。"
+            },
+            "north_america": {
+                "title": "北美内容",
+                "text": "面向美国、加拿大的专属内容。"
+            },
+            "default": {
+                "title": "国际内容",
+                "text": "面向所有访客的 TuneSource 通用内容。"
+            }
+        }
     }
 }
 
@@ -113,17 +195,14 @@ blog_subpages = [
     }
 ]
 
-
 def get_lang():
-    return "en"
-
+    return session.get("lang", "en")
 
 def get_client_ip():
     forwarded = request.headers.get("X-Forwarded-For", "")
     if forwarded:
         return forwarded.split(",")[0].strip()
     return request.remote_addr or ""
-
 
 def get_country_code(ip):
     manual_cc = session.get("manual_country")
@@ -150,13 +229,17 @@ def get_country_code(ip):
         pass
     return ""
 
-
 def get_region(country_code):
     for region, countries in REGION_RULES.items():
         if country_code in countries:
             return region
     return "default"
 
+@app.route("/lang/<lang>")
+def set_language(lang):
+    if lang in TRANSLATIONS:
+        session["lang"] = lang
+    return redirect(request.referrer or url_for("index"))
 
 @app.context_processor
 def inject_globals():
@@ -174,38 +257,31 @@ def inject_globals():
         "regional_content": t["region_content"][region]
     }
 
-
 @app.route("/setregion/<cc>")
 def setregion(cc):
     cc = cc.upper()
     session["manual_country"] = cc
     return redirect(request.referrer or "/")
 
-
 @app.route("/")
 def index():
     return render_template("index.html", music=music_list)
-
 
 @app.route("/blog")
 def blog():
     return render_template("blog.html", posts=blog_posts)
 
-
 @app.route("/faq")
 def faq():
     return render_template("faq.html", faqs=faq_data)
-
 
 @app.route("/feedback")
 def feedback():
     return render_template("feedback.html")
 
-
 @app.route("/checklist")
 def checklist():
     return render_template("checklist.html")
-
 
 @app.route("/blog/<slug>")
 def blog_detail(slug):
@@ -213,23 +289,19 @@ def blog_detail(slug):
     subs = [s for s in blog_subpages if s["parent_slug"] == slug]
     return render_template("blog_detail.html", post=post, posts=blog_posts, subpages=subs)
 
-
 @app.route("/blog/<parent_slug>/<sub_slug>")
 def blog_sub_detail(parent_slug, sub_slug):
     parent_post = next((p for p in blog_posts if p["slug"] == parent_slug), None)
     subpage = next((s for s in blog_subpages if s["slug"] == sub_slug and s["parent_slug"] == parent_slug), None)
     return render_template("blog_sub_detail.html", parent_post=parent_post, subpage=subpage)
 
-
 @app.route("/history")
 def history_page():
     return render_template("history.html", records=download_records)
 
-
 @app.route("/admin")
 def admin_page():
     return render_template("admin.html", music=music_list)
-
 
 @app.route("/api/download", methods=["POST"])
 def api_download():
@@ -237,13 +309,11 @@ def api_download():
     download_records.append(data)
     return jsonify({"status": "ok"})
 
-
 @app.route("/api/track_info")
 def track_info():
     title = request.args.get("title", "")
     artist = request.args.get("artist", "")
     return jsonify({"title": title, "artist": artist, "genre": "Cyber / Electronic"})
-
 
 @app.route("/api/geo")
 def geo_api():
@@ -256,7 +326,6 @@ def geo_api():
         "region": reg,
         "content": TRANSLATIONS["en"]["region_content"][reg]
     })
-
 
 @app.route("/api/metrica_visits")
 def metrica_visits():
@@ -271,7 +340,6 @@ def metrica_visits():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
-
 @app.route("/robots.txt")
 def robots():
     txt = """User-agent: *
@@ -281,7 +349,6 @@ Disallow: /admin
 Sitemap: https://tunesource-web.onrender.com/sitemap.xml
 """
     return txt, 200, {"Content-Type": "text/plain"}
-
 
 @app.route("/sitemap.xml")
 def sitemap():
@@ -299,7 +366,6 @@ def sitemap():
 </urlset>
 """
     return xml, 200, {"Content-Type": "application/xml"}
-
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))

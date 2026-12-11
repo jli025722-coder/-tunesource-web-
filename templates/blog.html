@@ -1,33 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{lang}}">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Music Blog — TuneSource</title>
-    <meta name="description" content="Blog articles about cyber music, free online music and music preview." />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-        body { background: #05070f; color: #e6f1ff; min-height: 100vh; }
-        .container { max-width: 1000px; margin: 0 auto; padding: 24px; }
-        .nav { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
-        .nav a { color: #7dd3fc; text-decoration: none; }
-        h1 { color: #00e5ff; margin-bottom: 20px; }
-        .card { border: 1px solid rgba(0,229,255,.3); padding: 18px; margin: 12px 0; border-radius: 12px; background: rgba(10,18,40,.5); }
-        .card a { color: #7dd3fc; text-decoration: none; }
-        .card p { color: #8fb3d8; margin-top: 8px; line-height: 1.6; }
+        * {box-sizing:border-box;margin:0;padding:0;font-family:"Orbitron","Rajdhani",Arial,sans-serif;}
+        body {background:#05070f;color:#e6f1ff;padding:24px;}
+        .container {max-width:1000px;margin:0 auto;}
+        .navbar {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+        .btn {padding:10px 14px;border:1px solid rgba(0,229,255,0.45);background:linear-gradient(135deg,rgba(0,229,255,0.18),rgba(177,75,255,0.18));color:#e6f1ff;text-decoration:none;border-radius:10px;font-size:13px;}
+        .post-card {border:1px solid rgba(0,229,255,0.3);border-radius:16px;padding:20px;margin-bottom:16px;background:rgba(10,18,40,0.5);}
+        .post-card a {color:#00e5ff;text-decoration:none;}
     </style>
 </head>
 <body>
 <div class="container">
-    <div class="nav">
-        <a href="/">← Home (Cornerstone)</a>
-        <a href="/faq">FAQ</a>
+    <div class="navbar">
+        <a href="/" class="btn">{{ t.home }}</a>
+        <a href="/blog" class="btn">{{ t.blog }}</a>
+        <a href="/faq" class="btn">{{ t.faq }}</a>
+        <a href="/feedback" class="btn">{{ t.feedback }}</a>
+        <a href="/checklist" class="btn">{{ t.checklist }}</a>
+        <a href="/history" class="btn">{{ t.history }}</a>
+        <a href="/admin" class="btn">{{ t.admin }}</a>
+        <a href="/lang/en" class="btn">EN</a>
+        <a href="/lang/ru" class="btn">RU</a>
+        <a href="/lang/zh" class="btn">中文</a>
     </div>
-    <h1>Music Blog (Child Page)</h1>
+    <h1>{{ t.blog }}</h1>
     {% for p in posts %}
-    <div class="card">
-        <h2><a href="/blog/{{ p.slug }}">{{ p.title }}</a></h2>
-        <p>{{ p.content }}</p>
+    <div class="post-card">
+        <h3><a href="/blog/{{p.slug}}">{{p.title}}</a></h3>
     </div>
     {% endfor %}
 </div>

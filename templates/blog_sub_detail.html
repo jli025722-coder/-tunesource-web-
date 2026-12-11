@@ -1,31 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{lang}}">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{subpage.title}} — TuneSource</title>
-    <meta name="description" content="{{ subpage.content[:160] }}" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-        body { background:#05070f; color:#e6f1ff; min‑height:100vh; }
-        .container { max‑width:850px; margin:0 auto; padding:24px; }
-        .nav { display:flex; gap:12px; flex‑wrap:wrap; margin‑bottom:24px; }
-        .nav a { color:#7dd3fc; text‑decoration:none; }
-        h1 { color:#00e5ff; margin‑bottom:14px; }
-        p { color:#cfe9ff; line‑height:1.7; margin‑bottom:16px; }
+        * {box-sizing:border-box;margin:0;padding:0;font-family:"Orbitron","Rajdhani",Arial,sans-serif;}
+        body {background:#05070f;color:#e6f1ff;padding:24px;}
+        .container {max-width:1000px;margin:0 auto;}
+        .navbar {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+        .btn {padding:10px 14px;border:1px solid rgba(0,229,255,0.45);background:linear-gradient(135deg,rgba(0,229,255,0.18),rgba(177,75,255,0.18));color:#e6f1ff;text-decoration:none;border-radius:10px;font-size:13px;}
+        .article {border:1px solid rgba(0,229,255,0.3);border-radius:16px;padding:24px;background:rgba(10,18,40,0.5);}
     </style>
 </head>
 <body>
 <div class="container">
-    <div class="nav">
-        <a href="/">🏠 Home(L1)</a>
-        <a href="/blog">← Blog(L2)</a>
-        <a href="/blog/{{parent_post.slug}}">← Back to parent L3 article: {{parent_post.title}}</a>
+    <div class="navbar">
+        <a href="/" class="btn">{{ t.home }}</a>
+        <a href="/blog" class="btn">{{ t.blog }}</a>
+        <a href="/faq" class="btn">{{ t.faq }}</a>
+        <a href="/feedback" class="btn">{{ t.feedback }}</a>
+        <a href="/checklist" class="btn">{{ t.checklist }}</a>
+        <a href="/history" class="btn">{{ t.history }}</a>
+        <a href="/admin" class="btn">{{ t.admin }}</a>
+        <a href="/lang/en" class="btn">EN</a>
+        <a href="/lang/ru" class="btn">RU</a>
+        <a href="/lang/zh" class="btn">中文</a>
     </div>
-
-    <h1>{{ subpage.title }} (L4 Deep‑dive Page)</h1>
-    <p>{{ subpage.content }}</p>
-
+    <div class="article">
+        <h1>{{ subpage.title }}</h1>
+        <p style="margin:16px 0;line-height:1.7;">{{ subpage.content }}</p>
+        <div style="margin-top:20px;">
+            <a href="/blog/{{parent_post.slug}}" class="btn">{{ t.related_text }}</a>
+            <a href="/blog" class="btn">{{ t.back_home }}</a>
+        </div>
+    </div>
 </div>
 </body>
 </html>

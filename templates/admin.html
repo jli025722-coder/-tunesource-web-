@@ -1,64 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{lang}}">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Admin Panel</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: "Orbitron", "Rajdhani", Arial, sans-serif;
-        }
-
-        body {
-            background: #05070f;
-            color: #e6f1ff;
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        h1 {
-            text-align: center;
-            margin-bottom: 20px;
-            color: #00e5ff;
-            text-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
-            letter-spacing: 4px;
-        }
-
-        ul {
-            margin: 15px 0 30px 20px;
-        }
-
-        li {
-            color: #cfe9ff;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #00e5ff;
-            text-decoration: none;
-        }
+        * {box-sizing:border-box;margin:0;padding:0;font-family:"Orbitron","Rajdhani",Arial,sans-serif;}
+        body {background:#05070f;color:#e6f1ff;padding:24px;}
+        .container {max-width:1000px;margin:0 auto;}
+        .navbar {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+        .btn {padding:10px 14px;border:1px solid rgba(0,229,255,0.45);background:linear-gradient(135deg,rgba(0,229,255,0.18),rgba(177,75,255,0.18));color:#e6f1ff;text-decoration:none;border-radius:10px;font-size:13px;}
+        .panel {border:1px solid rgba(0,229,255,0.3);border-radius:16px;padding:24px;background:rgba(10,18,40,0.5);}
     </style>
 </head>
 <body>
 <div class="container">
-    <h1>Admin Panel</h1>
-    <p>Music list for website</p>
-
-    <ul>
-        {% for m in music %}
-        <li>{{ m.title }} — {{ m.artist }}</li>
-        {% endfor %}
-    </ul>
-
-    <a href="/">← Back to Home</a>
+    <div class="navbar">
+        <a href="/" class="btn">{{ t.home }}</a>
+        <a href="/blog" class="btn">{{ t.blog }}</a>
+        <a href="/faq" class="btn">{{ t.faq }}</a>
+        <a href="/feedback" class="btn">{{ t.feedback }}</a>
+        <a href="/checklist" class="btn">{{ t.checklist }}</a>
+        <a href="/history" class="btn">{{ t.history }}</a>
+        <a href="/admin" class="btn">{{ t.admin }}</a>
+        <a href="/lang/en" class="btn">EN</a>
+        <a href="/lang/ru" class="btn">RU</a>
+        <a href="/lang/zh" class="btn">中文</a>
+    </div>
+    <div class="panel">
+        <h1>{{ t.admin }}</h1>
+        <pre style="color:#ccc;">{{ music | tojson(indent=2) }}</pre>
+    </div>
 </div>
 </body>
 </html>
